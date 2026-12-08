@@ -5,7 +5,7 @@
  *
  * Sources: the Nov 2026 résumé for dates, employers and the Kudra 20% / 30%
  * figures; Sai's written confirmation (Dec 2026) for the current titles
- * (ONDL — Product Owner, Onliest — AI Product Manager), the Kudra deployment
+ * (ONDL — Product Owner, Onliest — Product Manager), the Kudra deployment
  * (live, multiple clients, 250+ vehicles tracked), the vehicle-tracking
  * rollout, location and US-time overlap. Nothing in this file is rounded up,
  * inferred or invented. If a fact changes, change it here; every page,
@@ -39,7 +39,7 @@ export const PROFILE = {
    * data and product work together since July 2021.
    */
   summary:
-    "Product Manager for AI and platform products, with 2+ years in product roles: Product Owner for Kudra, a B2B fleet and trip-management platform now live with multiple clients, and AI Product Manager at Onliest, owning the business requirements for REX, an agentic AI recommendation engine. 5 years across software, data and product work, with a hands-on UX, SQL and front-end engineering background.",
+    "Product Manager for AI and platform products, with 2+ years in product roles: Product Owner for Kudra, a B2B fleet and trip-management platform now live with multiple clients, and Product Manager at Onliest, owning the business requirements for REX, an agentic AI recommendation engine. 5 years across software, data and product work, with a hands-on UX, SQL and front-end engineering background.",
   location: "Visakhapatnam, India",
   /**
    * Where and how Sai can work — confirmed by Sai. No relocation is offered
@@ -135,7 +135,7 @@ export const EXPERIENCE: Employment[] = [
   {
     id: "onliest",
     company: "Onliest",
-    role: "AI Product Manager",
+    role: "Product Manager",
     location: "Visakhapatnam, India",
     start: { year: 2026, month: 5 },
     end: null,
@@ -232,7 +232,7 @@ export const CAREER_YEARS = {
   overall: "5",
   /**
    * Product roles only: ONDL (Product Owner, from November 2024) and Onliest
-   * (AI Product Manager, from May 2026) — one continuous run, counted once.
+   * (Product Manager, from May 2026) — one continuous run, counted once.
    */
   product: "2+",
 } as const;

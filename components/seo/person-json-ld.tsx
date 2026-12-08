@@ -39,7 +39,7 @@ export function PersonJsonLd() {
     })),
     knowsAbout: [
       "Product Management",
-      "AI Product Management",
+      "AI Products",
       "Product Discovery",
       "Business Requirements Documents",
       "B2B SaaS",

@@ -58,7 +58,6 @@ export const metadata: Metadata = {
   keywords: [
     "Sai Komal",
     "Product Manager",
-    "AI Product Manager",
     "Platform Product Manager",
     "Product Owner",
     "B2B SaaS",

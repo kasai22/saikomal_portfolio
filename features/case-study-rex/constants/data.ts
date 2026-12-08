@@ -49,7 +49,7 @@ export const TEAM_TOOLS: TeamToolItem[] = [
   { label: "Tools", value: "Figma · Notion · Claude AI · Jira" },
   {
     label: "Collaborators",
-    value: "AI Product Manager (me) · CTO · AI/ML Lead · GenAI/RAG Lead · Fashion Curator · Security Lead",
+    value: "Product Manager (me) · CTO · AI/ML Lead · GenAI/RAG Lead · Fashion Curator · Security Lead",
   },
   {
     label: "Deliverables",

@@ -86,7 +86,7 @@ export const UX_PROJECTS: UxProject[] = [
     subtitle: "AI Recommendation & Product Intelligence",
     timeline: "2026",
     context: "Onliest",
-    role: "AI Product Manager",
+    role: "Product Manager",
     summary:
       "Owned the BRD for an agentic AI stylist and recommendation engine — orchestrated agents, tiered LLM routing, per-product-line scoring and hallucination guardrails — and defined how it behaves when confidence is low, nothing matches or something fails.",
     focus: [
@@ -110,7 +110,7 @@ export const UX_PROJECTS: UxProject[] = [
     subtitle: "Enterprise HRMS",
     timeline: "2026",
     context: "Onliest",
-    role: "AI Product Manager",
+    role: "Product Manager",
     summary:
       "Designed role-based Admin, Manager and Employee workflows for attendance, leave, onboarding and approvals — with exception handling, bulk actions, audit trails and accessible table and form patterns.",
     focus: [
