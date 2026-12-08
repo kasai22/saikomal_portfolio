@@ -1,7 +1,7 @@
 import type {
   ArchitectureModule,
-  BalancingFactor,
   Challenge,
+  Collaborator,
   Deliverable,
   DesignPrinciple,
   Feature,
@@ -11,42 +11,95 @@ import type {
   LifecycleState,
   MetadataItem,
   OutcomeMetric,
+  OverviewPoint,
+  ProductDecision,
+  ProductRequirement,
   ResearchArea,
-  ResearchStat,
   ScreenShowcase,
   StatItem,
   StatusColor,
   UserRole,
-  UxGoal,
   WorkflowStep,
 } from "@/features/case-study-kudra/types";
-import { KUDRA_OUTCOMES } from "@/constants/profile";
+import { KUDRA_DEPLOYMENT, KUDRA_OUTCOMES } from "@/constants/profile";
+
+/*
+ * Kudra, told as a product case study: the operation, what discovery found,
+ * the product decisions, the delivery, and a live outcome.
+ *
+ * Facts and their sources —
+ *   · Role, dates, field research, 20% / 30%: the Nov 2026 résumé. The two
+ *     percentages are quoted as reported; their measurement method is not
+ *     on record, so none is described anywhere on the page.
+ *   · Live with multiple clients, 250+ vehicles tracked, in-vehicle tracking
+ *     devices + a centralised dashboard, manual → digital trip planning:
+ *     confirmed by Sai (Dec 2026). No client names, client count, call
+ *     volumes or adoption rates are on record, so none are given.
+ *   · Everything else (modules, workflow, lifecycle, features, screens): the
+ *     existing case study and the product screenshots.
+ * Research counts, durations, time-on-task and scale figures that could not
+ * be verified were removed rather than replaced.
+ */
 import { getUxProject } from "@/constants/projects";
 
 const PROJECT = getUxProject("kudra");
 
+export const HERO_TAG = "B2B Fleet & Trip Management SaaS · Live";
+
+export const HERO_QUOTE =
+  "Trips were planned by hand, and a fleet manager knew where a vehicle was when its driver called in.";
+
+export const HERO_SUMMARY = `As Product Owner at ONDL, I owned Kudra's product and UX workflows — field research with drivers, dispatchers and fleet supervisors, the move from manual to digital trip planning, and the product around in-vehicle tracking devices and a centralised tracking dashboard. Kudra is live with multiple clients, tracking ${KUDRA_DEPLOYMENT.value} vehicles.`;
+
 export const HERO_METADATA: MetadataItem[] = [
   { label: "Role", value: PROJECT.role },
-  { label: "Team", value: "Product Owner & UX Designer (me) · Fleet Operations SMEs · Engineering Team" },
+  { label: "Team", value: "Product Owner (me) · Fleet operations SMEs · Engineering team" },
   { label: "Timeline", value: PROJECT.timeline },
-  { label: "Platform", value: "Web Application" },
-  { label: "Domain", value: "Fleet Management" },
+  { label: "Status", value: "Live · multiple clients" },
+  { label: "Domain", value: "Fleet management · B2B SaaS" },
   { label: "Tools", value: "Figma · Miro · FigJam · Notion" },
 ];
 
-/** The two measured outcomes (from the résumé), then two facts about the work. */
+/** The live deployment first, then the two reported outcomes. */
 export const HERO_STATS: StatItem[] = [
+  { value: KUDRA_DEPLOYMENT.value, label: "Vehicles tracked live" },
+  { value: "Live", label: "In production with multiple clients" },
   ...KUDRA_OUTCOMES,
-  { value: "7", label: "Core workflow steps" },
-  { value: PROJECT.timeline, label: "Design timeline" },
 ];
+
+/* 01 · Product overview & business context ------------------------------ */
 
 export const OVERVIEW_PARAGRAPHS = [
-  "Kudra turns fragmented logistics operations into one trip management system — beyond vehicle tracking, into structured workflows for fleet managers, branch operators and logistics teams.",
-  "The goal was to cut the dependency on calls and spreadsheets while improving visibility across trips, drivers, fuel and fleet analytics, with every vehicle movement tied to a structured trip.",
+  "Kudra is a B2B fleet and trip-management platform built at ONDL. It gives fleet managers one place to plan trips, assign drivers and vehicles, see vehicles live, log fuel and halts, and report on the fleet.",
+  "Before it, the operation ran on manual trip planning and on drivers phoning fleet managers with updates — plus WhatsApp, spreadsheets and paper. Kudra replaced that with digital trip planning and vehicle tracking that fleet managers read directly from a dashboard.",
 ];
 
-export const COORDINATION_METHODS = ["Phone calls", "WhatsApp communication", "Spreadsheets", "Paper-based tracking"];
+export const OVERVIEW_POINTS: OverviewPoint[] = [
+  {
+    label: "Business context",
+    value:
+      "Logistics teams coordinating trips across branches and hubs, where a fleet manager's picture of a moving vehicle came mostly from its driver, by phone.",
+  },
+  {
+    label: "My ownership",
+    value:
+      "Product Owner. Owned product and UX workflows end to end — field research, workflow mapping, user flows and the product design engineering built from — with fleet-operations SMEs and the engineering team.",
+  },
+  {
+    label: "Where it is now",
+    value: `Live and in use by multiple clients, with ${KUDRA_DEPLOYMENT.value} vehicles tracked through the dashboard.`,
+  },
+];
+
+/* 02 · The operational problem ------------------------------------------ */
+
+export const COORDINATION_METHODS = [
+  "Manual trip planning",
+  "Drivers phoning fleet managers with vehicle updates",
+  "WhatsApp communication",
+  "Spreadsheets",
+  "Paper-based tracking",
+];
 
 export const COORDINATION_PROBLEMS = [
   "No structured trip lifecycle",
@@ -66,25 +119,20 @@ export const MISSING_CONTEXT_ITEMS = [
   "Branch coordination status",
 ];
 
-export const VISION_PARAGRAPHS = [
-  "A central control system for logistics fleets, with full visibility into trip planning, dispatch, monitoring and analytics.",
-  "A workflow-first ecosystem where operations run on structured trip lifecycles rather than fragmented communication.",
-];
-
-export const VISION_GOALS = [
-  "Streamline fleet operations",
-  "Improve trip visibility",
-  "Reduce operational chaos",
-  "Generate actionable analytics",
-  "Improve branch coordination",
-];
+/* 03 · Customer & user discovery ---------------------------------------- */
 
 export const USER_ROLES: UserRole[] = [
+  {
+    role: "Drivers",
+    icon: "📞",
+    responsibilities: ["Running the trip", "Reporting progress and halts", "Fuel stops"],
+    painPoints: ["Phoning in vehicle updates", "Repeating the same details to different people"],
+  },
   {
     role: "Fleet Managers",
     icon: "🚛",
     responsibilities: ["Trip creation", "Vehicle and driver assignment", "Monitoring active trips", "Fleet analytics"],
-    painPoints: ["Tracking many trips at once", "Excessive calls", "No fuel visibility", "No central dashboard"],
+    painPoints: ["Tracking many trips at once", "Waiting on a driver's call for updates", "No fuel visibility", "No central dashboard"],
   },
   {
     role: "Branch Managers",
@@ -101,20 +149,19 @@ export const USER_ROLES: UserRole[] = [
 ];
 
 export const RESEARCH_AREAS: ResearchArea[] = [
+  { area: "Trip planning", desc: "How trips were planned by hand, and what had to be re-entered each time" },
   { area: "Dispatch coordination", desc: "How trips were verbally coordinated between fleet and branches" },
+  { area: "Driver–fleet manager communication", desc: "How vehicle updates travelled by phone, and what was lost on the way" },
   { area: "Trip tracking", desc: "How teams monitored vehicle movement and status" },
   { area: "Fuel logging", desc: "Paper records and their accuracy gaps" },
-  { area: "Driver communication", desc: "Call frequency and information loss in verbal updates" },
   { area: "Branch coordination", desc: "How branches learned about incoming deliveries" },
   { area: "Reporting", desc: "What managers assembled by hand each month" },
 ];
 
-export const RESEARCH_STATS: ResearchStat[] = [
-  { v: "3", l: "Logistics Operators" },
-  { v: "6wk", l: "Research Duration" },
-  { v: "4", l: "User Groups" },
-  { v: "16+", l: "Sessions Conducted" },
-];
+export const RESEARCH_APPROACH =
+  "Interviews and observation with drivers, dispatchers and fleet supervisors — watching trips being planned and coordinated rather than only asking about it. The focus was the communication between drivers and fleet managers: who needed which update, when, and how it reached them.";
+
+/* 04 · Existing workflow & communication challenges --------------------- */
 
 export const KEY_INSIGHTS: KeyInsight[] = [
   {
@@ -125,28 +172,90 @@ export const KEY_INSIGHTS: KeyInsight[] = [
   {
     num: "02",
     title: "Operational Data Was Fragmented",
-    desc: "Trip information lived across calls, WhatsApp, spreadsheets and memory. Every status update required a phone call.",
+    desc: "Trip information lived across calls, WhatsApp, spreadsheets and memory. Status updates depended on a driver phoning a fleet manager.",
   },
   {
     num: "03",
     title: "Managers Needed Real-Time Visibility",
-    desc: "Active trips, delayed vehicles, driver activity, fuel and completion status — without making a call.",
+    desc: "Active trips, delayed vehicles, driver activity, fuel and completion status — without having to call a driver to find out.",
   },
   {
     num: "04",
     title: "Branches Needed Automatic Updates",
-    desc: "Destination branches were often unaware of incoming vehicles, causing dock-planning failures at every hub.",
+    desc: "Destination branches were often unaware of incoming vehicles, so they could not plan for arrivals.",
   },
 ];
 
-export const UX_GOALS: UxGoal[] = [
-  { goal: "Simplify operational workflows", desc: "Fewer steps per core fleet operation" },
-  { goal: "Reduce coordination dependency", desc: "Visibility that removes the manual status call" },
-  { goal: "Improve active trip visibility", desc: "Real-time context on every moving vehicle" },
-  { goal: "Reduce cognitive overload", desc: "The right information at the right moment, not everything at once" },
-  { goal: "Enable faster trip creation", desc: "From 15+ minutes to under 2" },
-  { goal: "Scale the workflow", desc: "Works at 10 vehicles and at 1,000" },
+/* 05 · Product opportunity ---------------------------------------------- */
+
+export const OPPORTUNITY_PARAGRAPHS = [
+  "The opportunity was to digitise the two things the operation ran on: the trip plan and the vehicle update. If trips were planned in the product and vehicles reported their own position, a fleet manager would no longer depend on a driver's call to know where things stood.",
+  "Making the trip — not the vehicle — the unit of work tied the two together: every vehicle movement belongs to a planned trip, with its own state from creation to closure.",
 ];
+
+export const OPPORTUNITY_GOALS = [
+  "Digitise trip planning",
+  "Give fleet managers direct vehicle visibility",
+  "Reduce dependence on phone-based updates",
+  "Tie every vehicle movement to a trip",
+  "Report from trip data, not by hand",
+];
+
+/* 06 · Product requirements & decisions --------------------------------- */
+
+export const PRODUCT_REQUIREMENTS: ProductRequirement[] = [
+  {
+    title: "Plan a trip digitally",
+    detail: "Origin, destination, driver, vehicle, route and freight in one workflow — replacing manual trip planning.",
+  },
+  {
+    title: "See a vehicle without calling its driver",
+    detail: "Live position, status and halt history from in-vehicle tracking devices, on one dashboard.",
+  },
+  {
+    title: "Tie every movement to a trip",
+    detail: "A trip record with a lifecycle state, from creation through dispatch and monitoring to closure.",
+  },
+  {
+    title: "Tell the destination branch automatically",
+    detail: "Notifications when a trip is created or dispatched, instead of a WhatsApp chain.",
+  },
+  {
+    title: "Capture cost inside the trip",
+    detail: "Fuel, halts and odometer readings recorded during the trip, not reconstructed afterwards.",
+  },
+  {
+    title: "Handle real exceptions",
+    detail: "Reroutes and driver swaps handled inside the trip states rather than around them.",
+  },
+];
+
+export const PRODUCT_DECISIONS: ProductDecision[] = [
+  {
+    decision: "Model the product around the trip, not the vehicle",
+    why: "In the field, managers talked about “the Chennai trip”, never a registration number.",
+    implication:
+      "Vehicles became an attribute of a trip; exception handling moved into the trip states; reports are built from trip records.",
+  },
+  {
+    decision: "Pair in-vehicle tracking devices with a centralised dashboard",
+    why: "A fleet manager's view of a vehicle depended on its driver calling in.",
+    implication:
+      "Fleet managers read location, status and halts directly — and registering a vehicle with its GPS device became a core onboarding workflow.",
+  },
+  {
+    decision: "One trip record, different views per role",
+    why: "Fleet managers, branch managers and accounts teams need different things from the same trip.",
+    implication: "One source of truth, with a surface shaped to each role's part of the work.",
+  },
+  {
+    decision: "Suggest frequent routes from trip history",
+    why: "Planning a trip meant re-entering the same routes by hand.",
+    implication: "Faster trip creation, and routes standardised across branches.",
+  },
+];
+
+/* 07 · Scope ------------------------------------------------------------ */
 
 export const ARCHITECTURE_MODULES: ArchitectureModule[] = [
   { module: "Dashboard", icon: "📊", desc: "Real-time fleet status, active trips, vehicle states, and operational KPIs." },
@@ -177,25 +286,8 @@ export const LIFECYCLE_STATES: LifecycleState[] = [
   { state: "Closed", desc: "Financial reconciliation complete" },
 ];
 
-export const EXPLORATION_AREAS: ResearchArea[] = [
-  { area: "Dashboard hierarchy", desc: "Prioritizing real-time trip status and vehicle states above all other data" },
-  { area: "Operational visibility", desc: "Making trip progress scannable within 3 seconds for fleet managers" },
-  { area: "Data-heavy layouts", desc: "Structuring dense operational tables without creating cognitive overload" },
-  { area: "Trip status visibility", desc: "Designing status indicators that communicated state at a glance" },
-  { area: "Fleet monitoring efficiency", desc: "Placing the most-used actions at minimum click depth" },
-];
-
-export const BALANCING_FACTORS: BalancingFactor[] = [
-  { f: "Information density", v: "Show everything that matters" },
-  { f: "Readability", v: "Still be scannable under pressure" },
-  { f: "Operational speed", v: "Reach any action in two clicks" },
-  { f: "Enterprise scalability", v: "Work for 10 vehicles or 10,000" },
-];
-
-export const WIREFRAME_OUTCOMES = ["Status prioritization hierarchy", "KPI card placement", "Navigation structure", "Workflow step sequencing"];
-
 export const DESIGN_PRINCIPLES: DesignPrinciple[] = [
-  { p: "High readability", d: "Operators read dashboards in seconds — typography and contrast must work at a glance" },
+  { p: "High readability", d: "Operators read dashboards at a glance — typography and contrast have to work under pressure" },
   { p: "Minimal cognitive load", d: "Show only what's needed for the current task; everything else one click away" },
   { p: "Status-first hierarchy", d: "Trip and vehicle states always take visual precedence over secondary data" },
   { p: "Data clarity", d: "Numbers and operational metrics are the product — they must be immediately parseable" },
@@ -216,6 +308,8 @@ export const STATUS_COLORS: StatusColor[] = [
   { state: "Stopped", color: "#ef4444", label: "Red" },
   { state: "Inactive", color: "#6b7280", label: "Grey" },
 ];
+
+/* 09 · The digital trip-planning solution ------------------------------- */
 
 export const SCREEN_SHOWCASE: ScreenShowcase[] = [
   {
@@ -239,7 +333,7 @@ export const SCREEN_SHOWCASE: ScreenShowcase[] = [
   {
     imageSrc: "/kudra/add-device.png",
     title: "Add New Device",
-    desc: "A structured onboarding form for registering fleet vehicles — capturing vehicle number, GPS device ID, vehicle type, capacity, service number, body type, FastTag ID, and driver assignment in a single workflow.",
+    desc: "Onboarding a vehicle and its tracking device in one workflow — vehicle number, GPS device ID, vehicle type, capacity, service number, body type, FastTag ID and driver assignment. Without it, the live dashboard has nothing to show.",
     tag: "Fleet Management · Add Device",
   },
 ];
@@ -249,6 +343,7 @@ export const FEATURES: Feature[] = [
   { feature: "Frequent Route Suggestions", icon: "📍", detail: "The system analyzed historical trips to recommend frequently used routes. Benefits: faster trip creation, reduced manual effort, and standardized operational workflows across branches." },
   { feature: "Fuel Tracking", icon: "⛽", detail: "Fuel logs integrated directly into trip workflows — enabling mileage tracking, fuel efficiency reporting, and cost visibility per trip tied to the live operational record." },
   { feature: "Driver Halt Tracking", icon: "⏸️", detail: "Operators could track halt duration and delays during trips — improving operational accountability, driver payment workflows, and delay visibility for fleet managers." },
+  { feature: "Live Vehicle Tracking", icon: "📡", detail: "In-vehicle tracking devices feed a centralised dashboard, so fleet managers see each vehicle's position, status and halts directly — rather than relying on a driver's phone call for an update." },
   { feature: "Branch Notifications", icon: "📣", detail: "Automatic announcements triggered when trips were created or dispatched. Replaced WhatsApp chains with context-aware, timestamped notifications across hubs." },
   { feature: "Fleet Analytics", icon: "📊", detail: "Integrated analytics enabling vehicle performance tracking, driver efficiency monitoring, operational optimization, and fleet utilization analysis — all from live trip data." },
 ];
@@ -271,10 +366,39 @@ export const CHALLENGES: Challenge[] = [
   },
 ];
 
+/* 10 · Collaboration & delivery ---------------------------------------- */
+
+export const COLLABORATORS: Collaborator[] = [
+  {
+    who: "Drivers, dispatchers & fleet supervisors",
+    role: "Field research participants — and the people whose day-to-day coordination the product changes.",
+  },
+  {
+    who: "Fleet operations SMEs",
+    role: "Domain expertise in how trips, halts, fuel and branch handovers actually work, alongside the field research.",
+  },
+  {
+    who: "Engineering team",
+    role: "Built the platform from the workflow maps, trip lifecycle, user flows and designs I owned.",
+  },
+];
+
+/* 11 · Outcomes --------------------------------------------------------- */
+
+/** The headline outcome, in the wording Sai confirmed. */
+export const DEPLOYMENT_OUTCOME = {
+  metric: KUDRA_DEPLOYMENT.value,
+  label: "Vehicles tracked live, across multiple clients",
+  desc: "Kudra is in production. Its customers plan trips digitally and track their vehicles through the dashboard.",
+  coordination:
+    "Improved driver–fleet manager coordination through vehicle tracking devices and a centralised tracking interface, enabling more accurate communication and better operational visibility while reducing dependence on manual phone-based updates.",
+};
+
 /**
- * The measured outcomes. These two figures are the only performance numbers
- * on the site, and they are read from `KUDRA_OUTCOMES` so the case study,
- * the home card and the experience list cannot disagree.
+ * The two reported outcomes, read from `KUDRA_OUTCOMES` so the case study,
+ * the home card and the experience list cannot disagree. Quoted as reported
+ * on the résumé; no measurement method is described because none is on
+ * record.
  */
 export const OUTCOME_METRICS: OutcomeMetric[] = [
   {
@@ -291,30 +415,33 @@ export const OUTCOME_METRICS: OutcomeMetric[] = [
 
 /** What the workflow was designed to change — stated as design outcomes, not numbers. */
 export const IMPACT_SUMMARY = [
+  "Manual trip planning replaced by digital trip planning",
+  "Fleet managers see vehicles directly, without waiting for a call",
   "Every vehicle movement tied to a structured trip",
   "Active trip visibility across branches",
   "Trip cost records — fuel, driver allowances, tolls — captured inside the workflow",
   "Fleet reports generated from trip data instead of compiled by hand",
   "Driver halt tracking and fuel analytics for accountability",
-  "Less dependency on calls and spreadsheets",
 ];
 
+/* 12 · Learnings & future opportunities -------------------------------- */
+
 export const LEARNINGS: Learning[] = [
-  { l: "Workflow-first UX thinking", d: "The best interface decisions came from mapping the operational reality first — not from UI patterns. Understanding what fleet managers actually do before designing how they do it was essential." },
-  { l: "Enterprise dashboard hierarchy", d: "In high-pressure operational environments, visual hierarchy isn't aesthetic — it's functional. Wrong prioritization means missed alerts and operational failures." },
-  { l: "Operational visibility design", d: "Visibility is a feature, not a side effect. Every screen had to answer 'what does the user need to know right now?' before 'what can we show them?'" },
-  { l: "Human-centered logistics systems", d: "Behind every data point is a driver, a fleet manager, a branch coordinator. Designing for the human context — not just the data model — was what made the system usable under pressure." },
-  { l: "Designing for real-world operational environments", d: "This is a tool used during crisis — a delayed vehicle, a missed delivery, a fuel discrepancy. It must be calm, clear, and fast when the user is not." },
+  { l: "Map the operation before the product", d: "The best decisions came from mapping how trips were actually planned and coordinated — by hand and by phone — before deciding what the product should do about it." },
+  { l: "The unit of work is a product decision", d: "Choosing the trip over the vehicle changed the information architecture, the states, the reports and what engineering built. It was the most consequential call on the project." },
+  { l: "Visibility replaces asking", d: "Once a fleet manager could see a vehicle on the dashboard, a whole category of phone calls stopped being necessary. Visibility is a feature, not a side effect." },
+  { l: "Hardware is part of the product", d: "A tracking dashboard is only as good as the device registry behind it, so onboarding a vehicle with its device had to be a first-class workflow." },
+  { l: "Design for the worst moment", d: "This is a tool used when something has gone wrong — a delayed vehicle, a missed delivery, a fuel discrepancy. It has to be calm, clear and fast when the user is not." },
 ];
 
 export const FINAL_REFLECTION_PARAGRAPHS = [
-  "Kudra was more than a fleet management dashboard.",
-  "It was an operational transformation project that introduced structure, visibility, and accountability into logistics workflows.",
-  "By shifting operations from fragmented communication into a centralized trip management ecosystem, the platform helped logistics teams operate with greater efficiency, transparency, and control.",
+  "Kudra started as a coordination problem: trips planned by hand, and vehicle updates that arrived by phone.",
+  `It is now a live product — multiple clients plan trips digitally and track ${KUDRA_DEPLOYMENT.value} vehicles from one dashboard.`,
+  "The work that mattered most was product work: deciding what the unit of work was, what had to go digital first, and what a fleet manager should be able to see without calling a driver.",
 ];
 
 export const FINAL_REFLECTION_QUOTE =
-  "The project also highlighted how strong UX can reduce operational chaos in enterprise systems.";
+  "Owning the product meant owning the operational change, not just the screens.";
 
 export const FUTURE_SCOPE: FutureScopeItem[] = [
   { title: "Multi-Stop Trip Workflows", icon: "🛣️", desc: "Support complex trips with multiple waypoints, intermediate pickups, and sequential delivery confirmations." },
@@ -326,7 +453,7 @@ export const FUTURE_SCOPE: FutureScopeItem[] = [
 ];
 
 export const DELIVERABLES: Deliverable[] = [
-  { d: "UX Research", icon: "🔍" },
+  { d: "Field Research", icon: "🔍" },
   { d: "User Personas", icon: "👤" },
   { d: "Workflow Mapping", icon: "🗺️" },
   { d: "User Flows", icon: "🔀" },

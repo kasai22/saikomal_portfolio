@@ -6,8 +6,8 @@ import { USER_ROLES } from "@/features/case-study-kudra/constants/data";
 export function TargetAudienceSection() {
   return (
     <section>
-      <SectionHeading label="Target Audience" title="Who Uses" accent="Kudra?" />
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+      <SectionHeading label="Users" title="Who the product" accent="serves" />
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
         {USER_ROLES.map((u) => (
           <SurfaceCard key={u.role}>
             <div className="mb-6 flex items-center gap-3">

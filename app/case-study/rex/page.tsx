@@ -16,6 +16,9 @@ import { HighFidelityScreensSection } from "@/features/case-study-rex/components
 import { OutcomesSection } from "@/features/case-study-rex/components/outcomes-section";
 import { ReflectionSection } from "@/features/case-study-rex/components/reflection-section";
 import { SectionRail } from "@/components/case-study/section-rail";
+import { WhyAiSection } from "@/features/case-study-rex/components/why-ai-section";
+import { DecisionsSection } from "@/features/case-study-rex/components/decisions-section";
+import { StatusSection } from "@/features/case-study-rex/components/status-section";
 
 const PROJECT = getUxProject("rex");
 
@@ -23,6 +26,15 @@ export const metadata: Metadata = {
   title: `${uxProjectTitle(PROJECT)} — Case Study`,
   description: PROJECT.seoDescription,
   alternates: { canonical: PROJECT.href },
+  // Without this the page inherits the home page's preview, so a shared case
+  // study link would read as the portfolio rather than the case study.
+  openGraph: {
+    title: `${uxProjectTitle(PROJECT)} — Product case study — Sai Komal`,
+    description: PROJECT.seoDescription,
+    url: PROJECT.href,
+    siteName: "Sai Komal Portfolio",
+    type: "article",
+  },
 };
 
 const ACCENT_VARS = cssVars({
@@ -48,24 +60,32 @@ export default function RexCaseStudyPage() {
           />
         </div>
 
+        {/* An AI product-management story: the product and my ownership,
+            the customer problem, why AI (and where not), the solution, then
+            the system, the decisions and their trade-offs, the requirements
+            for uncertainty and failure, the requirements in the BRD, the
+            evidence, and an honest status. */}
         <OverviewSection />
         <ProblemStatementSection />
+        <WhyAiSection />
         <SolutionSection />
         <KeyFeaturesSection />
-        <ProcessArtifactsSection />
         <AgentArchitectureSection />
+        <ProcessArtifactsSection />
+        <DecisionsSection />
         <AiStatesSection />
-        <HighFidelityScreensSection />
         <OutcomesSection />
+        <HighFidelityScreensSection />
         <CourseCorrection
           firstTake="I designed the conversational flow first and treated the guided wizard as a fallback for people who did not get on with chat."
           whatChangedIt="Walking the flows with the fashion curator made it obvious that a blank conversation is its own blank page. For a high-value purchase, plenty of customers want to be led — the wizard was not a fallback, it was a first-class path."
           whatIDid="Gave both modes the same Match Score panel and the same underlying engine, so neither is the degraded option, and put four explicit entry paths on the landing instead of one prompt."
           cost="The scoring panel had to be redesigned to work in two very different layouts rather than one."
         />
+        <StatusSection />
         <ReflectionSection />
 
-        <CaseStudyCta tagline="Let's design AI experiences people can actually trust." />
+        <CaseStudyCta tagline="Let's build AI products people can actually trust." />
       </div>
     </div>
   );

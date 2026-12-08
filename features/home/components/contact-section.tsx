@@ -5,7 +5,7 @@ import { SectionHeading } from "@/features/home/components/section-heading";
 import { SocialLinks } from "@/features/home/components/social-links";
 import { ContactForm } from "@/features/home/components/contact-form";
 import { CONTACT_SOCIALS, DECK, SLIDE_INTRO } from "@/features/home/constants/data";
-import { CONTACT, PROFILE } from "@/constants/profile";
+import { AVAILABILITY_SENTENCE, CONTACT, PROFILE } from "@/constants/profile";
 
 const ROW_CLASS =
   "corner-ticks border-ink/12 group flex items-center justify-between gap-4 border bg-paper-panel px-4 py-3.5 transition-colors duration-instant hover:border-brand/50";
@@ -59,19 +59,21 @@ export function ContactSection() {
             </a>
           ))}
 
-          <a href={CONTACT.resume.href} download={CONTACT.resume.fileName} className={ROW_CLASS}>
-            <span className="min-w-0">
-              <span className="t-label block text-ink/50">Résumé</span>
-              <span className="mt-1 block truncate text-[13px] text-ink group-hover:text-brand-ink">
-                {PROFILE.name} — {PROFILE.title} (PDF)
+          {CONTACT.resume && (
+            <a href={CONTACT.resume.href} download={CONTACT.resume.fileName} className={ROW_CLASS}>
+              <span className="min-w-0">
+                <span className="t-label block text-ink/50">Résumé</span>
+                <span className="mt-1 block truncate text-[13px] text-ink group-hover:text-brand-ink">
+                  {PROFILE.name} — {PROFILE.title} (PDF)
+                </span>
               </span>
-            </span>
-            <DownloadIcon className="h-3.5 w-3.5 shrink-0 text-ink/40 transition-colors group-hover:text-brand-ink" />
-          </a>
+              <DownloadIcon className="h-3.5 w-3.5 shrink-0 text-ink/40 transition-colors group-hover:text-brand-ink" />
+            </a>
+          )}
 
           <SocialLinks socials={CONTACT_SOCIALS} variant="row" />
 
-          <p className="t-meta text-ink/55">{PROFILE.location}</p>
+          <p className="t-meta text-ink/62">{AVAILABILITY_SENTENCE}</p>
         </StaggerItem>
 
         <StaggerItem>

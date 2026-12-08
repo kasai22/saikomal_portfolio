@@ -7,38 +7,53 @@ import type {
   HighFidelityScreen,
   OutcomeMetric,
   AgentRole,
+  ProductDecision,
 } from "@/features/case-study-rex/types";
+import { getUxProject } from "@/constants/projects";
+
+/*
+ * REX, told as an AI product-management case study. Everything here comes
+ * from the existing case study and the BRD it documents. REX is pre-launch:
+ * nothing on this page claims production deployment, adoption, revenue or
+ * model performance, and the figures in `OUTCOME_METRICS` are requirements
+ * written into the BRD — not results.
+ */
+
+const PROJECT = getUxProject("rex");
+
+/** Stated once, conservatively, and repeated nowhere in stronger terms. */
+export const IMPLEMENTATION_STATUS = "Pre-launch";
 
 export const HERO_TAGLINE =
-  "Designing REX — a luxury AI stylist and product-design engine for Onliest that turns vague fashion instincts into personalized, purchase-ready saree & blouse recommendations.";
+  "REX is the AI stylist and recommendation engine for Onliest, a luxury fashion platform. I own its Business Requirements Document — the product rules, AI requirements and guardrails that turn a multi-agent system into recommendations a customer can trust.";
 
 export const HERO_META: MetaItem[] = [
-  { label: "Role", value: "UX Designer" },
-  { label: "Platform", value: "Web App" },
-  { label: "Focus", value: "Saree & Blouse" },
+  { label: "Role", value: PROJECT.role },
+  { label: "Status", value: IMPLEMENTATION_STATUS },
+  { label: "Owned", value: "The BRD" },
   { label: "Year", value: "2026" },
 ];
 
 export const HERO_TAGS = [
-  "Conversational AI",
-  "Agentic Architecture",
-  "Personalization",
-  "Fashion Tech",
-  "Design System",
-  "Voice & Avatar UX",
-  "RAG / GenAI",
   "BRD → Product",
+  "Agentic Architecture",
+  "Tiered LLM Routing",
+  "RAG / GenAI",
+  "Hallucination Guardrails",
+  "Confidence & Fallbacks",
+  "Conversational AI",
+  "Personalization",
 ];
 
 export const TEAM_TOOLS: TeamToolItem[] = [
   { label: "Tools", value: "Figma · Notion · Claude AI · Jira" },
   {
     label: "Collaborators",
-    value: "UX Designer (me) · CTO · AI/ML Lead · GenAI/RAG Lead · Fashion Curator · Security Lead",
+    value: "AI Product Manager (me) · CTO · AI/ML Lead · GenAI/RAG Lead · Fashion Curator · Security Lead",
   },
   {
     label: "Deliverables",
-    value: "Business Requirements Document · Conversational & Wizard UX · Design System · Admin Governance Model",
+    value: "Business Requirements Document · AI requirements & guardrails · Conversational & Wizard flows · Admin Governance Model · Design System",
   },
 ];
 
@@ -47,21 +62,46 @@ export const OVERVIEW_INTRO =
 
 export const OVERVIEW_POINTS = [
   {
-    label: "My Role",
+    label: "What I owned",
     value:
-      "Owned the Business Requirements Document end to end and translated it into the conversational, wizard and try-on experiences shown here.",
+      "The Business Requirements Document, end to end — and translating it into the conversational, wizard and try-on product flows shown here.",
   },
   {
-    label: "The Challenge",
+    label: "Who I worked with",
     value:
-      "Turn a multi-agent AI system into something that feels like working with a stylist, not filling out a form.",
+      "The CTO, the AI/ML lead and the GenAI/RAG lead on how the system works, alongside a fashion curator and a security lead.",
   },
   {
-    label: "The Approach",
+    label: "What the product had to achieve",
     value:
-      "A low-friction conversation paired with a structured wizard, backed by a scored engine a customer can trust and an Admin team can control.",
+      "Recommendations that feel like a stylist's judgement, never state anything untrue about a product, admit uncertainty — and stay under the business's control rather than in code.",
   },
 ];
+
+/** Why AI is the right tool here — and where the product deliberately does without it. */
+export const WHY_AI = {
+  intro:
+    "Filtering and search can narrow a catalogue; they cannot judge what suits a person. The problem REX solves is judgement under ambiguity — exactly where AI earns its cost, and exactly where it can do damage if it is confidently wrong.",
+  reasons: [
+    {
+      title: "The input is ambiguous",
+      desc: "“A saree for a birthday party in Miami around 8pm” has no keyword. Understanding intent, occasion and context is a language problem.",
+    },
+    {
+      title: "Inspiration arrives as images",
+      desc: "Pinterest boards and wedding photos have to be read for colour, motif, fabric and embroidery before anything can be recommended.",
+    },
+    {
+      title: "Suitability is multi-dimensional",
+      desc: "Body, skin tone, occasion, budget and culture interact differently for a saree, a blouse and jewellery — a scoring problem, not a filter.",
+    },
+  ],
+  boundaries: [
+    "Guests get rule-based results, not an LLM — AI cost is spent where it is valued.",
+    "Every product, price, inventory and delivery claim is checked against real data, never generated.",
+    "Weights, thresholds and prompts live in Admin configuration, so the business — not the model — decides.",
+  ],
+};
 
 export const PROBLEM_INTRO =
   "Premium fashion customers often need guidance beyond simple filtering. They may not know what design suits their body, skin tone, occasion, or budget — and existing platforms respond with endless catalogs instead of understanding. Onliest needed an AI system that could ask the right questions, reason over trust-sensitive data, and still feel like luxury, not automation.";
@@ -208,6 +248,44 @@ export const AGENT_ROLES: AgentRole[] = [
   { agent: "Design Generation Agent", role: "Produces the design candidates that populate directly into Design Studio for refinement." },
 ];
 
+/**
+ * The decisions that cost something. Each is documented in the BRD-derived
+ * content above; the trade-off column states what was given up for it.
+ */
+export const PRODUCT_DECISIONS: ProductDecision[] = [
+  {
+    decision: "Tier the LLM by customer, and configure it in Admin",
+    why: "Model cost scales with every conversation; value does not scale evenly across guests, registered users and paying members.",
+    tradeoff: "Rule-based results for guests, Llama for unpaid users, OpenAI for paid members — quality where it is paid for, at the price of maintaining three paths.",
+  },
+  {
+    decision: "Validate every claim before display",
+    why: "An AI stylist that invents availability, price or delivery destroys trust instantly — and bridal timing is non-negotiable.",
+    tradeoff: "A Hallucination Guardrail Agent checks catalogue, inventory, pricing and delivery data on every response — an extra step in every answer, accepted for correctness.",
+  },
+  {
+    decision: "Score each product line independently",
+    why: "Fit, drape and occasion rules differ between a saree and a blouse; one shared model would let one distort the other.",
+    tradeoff: "Separate weights, fit rules and penalties per category — more configuration to govern, in exchange for recommendations that respect each product.",
+  },
+  {
+    decision: "Ask, don't guess, when confidence is low",
+    why: "Customers forgive a clarifying question far more readily than a confidently wrong recommendation.",
+    tradeoff: "A Preference Discovery Agent adds a short, adaptive question — a little friction in place of a wrong answer.",
+  },
+  {
+    decision: "Show the score, broken down",
+    why: "An opaque ranking reads as arbitrary on a high-value purchase.",
+    tradeoff: "Match, Confidence, Color Harmony, Occasion and Preference shown individually — more on screen, but a decision the customer can reason about.",
+  },
+  {
+    decision: "Keep the algorithm behind an access boundary",
+    why: "Scoring formulas and weights are proprietary.",
+    tradeoff: "Visible only to the CEO or a delegated Product Controller, enforced through field-level encryption and RBAC — less convenient to tune, by design.",
+  },
+];
+
+/** Requirements written into the BRD. Specifications, not measured results. */
 export const OUTCOME_METRICS: OutcomeMetric[] = [
   { metric: "5 → 25", label: "Recommendation batch scaling", desc: "Initial batch of 5 designs, 4 more per 'More' click, scaling up to an Admin-configurable maximum by loyalty tier." },
   { metric: "8", label: "Scoring parameters per design", desc: "Overall Match, Confidence, Color Harmony, Occasion Match, and Preference Match are all surfaced individually, not collapsed into one opaque number." },
@@ -221,7 +299,8 @@ export const REFLECTION_POINTS = [
   "Designing for trust mattered more than designing for cleverness — customers forgive a clarifying question far more readily than a confidently wrong recommendation.",
   "Giving every recommendation a visible, broken-down Match Score turned an opaque AI decision into something a customer (and the business) could actually reason about.",
   "Two entry points — free conversation and a structured Wizard — served very different customer mindsets without forking the underlying recommendation logic.",
-  "Writing the BRD alongside the UX meant every screen was traceable back to a business rule, which made trade-offs (like tiered LLM routing) a design decision, not just an engineering one.",
+  "Writing the BRD alongside the UX meant every screen was traceable back to a business rule, which made trade-offs (like tiered LLM routing) a product decision, not just an engineering one.",
+  "Putting weights, thresholds and prompts in an Admin layer instead of code is a product choice as much as an architectural one: it decides who controls the AI after launch.",
 ];
 
 /**

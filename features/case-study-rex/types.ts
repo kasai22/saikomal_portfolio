@@ -42,3 +42,11 @@ export interface AgentRole {
   agent: string;
   role: string;
 }
+
+export interface ProductDecision {
+  decision: string;
+  /** The evidence or constraint behind it. */
+  why: string;
+  /** What it costs, and what was accepted in exchange. */
+  tradeoff: string;
+}

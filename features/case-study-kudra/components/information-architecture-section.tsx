@@ -5,10 +5,10 @@ import { ARCHITECTURE_MODULES } from "@/features/case-study-kudra/constants/data
 export function InformationArchitectureSection() {
   return (
     <section>
-      <SectionHeading label="Information Architecture" title="Platform" accent="Structure" />
+      <SectionHeading label="Scope" title="What the platform" accent="covers" />
       <p className="mb-8 max-w-2xl text-ink/65">
-        The platform architecture was designed around operational efficiency — ensuring quick
-        access to the most-used workflows while reducing navigation complexity.
+        Eight modules, each owning one part of the operation. Trip planning and live vehicle
+        monitoring — the two workflows that replaced the phone — sit closest to hand.
       </p>
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         {ARCHITECTURE_MODULES.map((m) => (

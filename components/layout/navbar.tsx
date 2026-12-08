@@ -125,15 +125,17 @@ export function Navbar() {
         </StaggerItem>
 
         <StaggerItem distance="nudge" className="hidden items-center gap-4 md:flex lg:gap-6">
-          <HoverLink
-            href={CONTACT.resume.href}
-            download={CONTACT.resume.fileName}
-            data-cursor="open"
-            className="text-xs font-medium text-ink/72 transition-colors duration-instant hover:text-brand-ink"
-          >
-            Résumé
-            <DownloadIcon className="h-3.5 w-3.5" />
-          </HoverLink>
+          {CONTACT.resume && (
+            <HoverLink
+              href={CONTACT.resume.href}
+              download={CONTACT.resume.fileName}
+              data-cursor="open"
+              className="text-xs font-medium text-ink/72 transition-colors duration-instant hover:text-brand-ink"
+            >
+              Résumé
+              <DownloadIcon className="h-3.5 w-3.5" />
+            </HoverLink>
+          )}
           <ActionButton as="a" href="/#contact" variant="solid" className="px-4 py-2">
             Let&apos;s connect
           </ActionButton>
@@ -168,16 +170,18 @@ export function Navbar() {
                   />
                 </StaggerItem>
               ))}
-              <StaggerItem as="li" direction="left" distance="nudge">
-                <a
-                  href={CONTACT.resume.href}
-                  download={CONTACT.resume.fileName}
-                  className="flex items-center gap-1.5 text-sm font-medium text-ink/72"
-                >
-                  Résumé
-                  <DownloadIcon className="h-4 w-4" />
-                </a>
-              </StaggerItem>
+              {CONTACT.resume && (
+                <StaggerItem as="li" direction="left" distance="nudge">
+                  <a
+                    href={CONTACT.resume.href}
+                    download={CONTACT.resume.fileName}
+                    className="flex items-center gap-1.5 text-sm font-medium text-ink/72"
+                  >
+                    Résumé
+                    <DownloadIcon className="h-4 w-4" />
+                  </a>
+                </StaggerItem>
+              )}
               <StaggerItem as="li" direction="left" distance="nudge">
                 <ActionButton as="a" href="/#contact" variant="solid" className="w-full justify-center">
                   Let&apos;s connect

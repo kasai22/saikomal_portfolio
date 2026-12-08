@@ -5,7 +5,7 @@ import { FEATURES } from "@/features/case-study-kudra/constants/data";
 export function KeyFeaturesSection() {
   return (
     <section>
-      <SectionHeading label="Key Features" title="Core" accent="Capabilities" />
+      <SectionHeading label="Key Capabilities" title="What fleet teams" accent="work with" />
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {FEATURES.map((f) => (
           <SurfaceCard key={f.feature} className="flex flex-col gap-4">

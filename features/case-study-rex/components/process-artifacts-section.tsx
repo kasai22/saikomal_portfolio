@@ -68,7 +68,7 @@ export function ProcessArtifactsSection() {
   return (
     <section>
       <SectionHeading
-        label="Process Artifacts"
+        label="Working Artefacts"
         title="The working"
         accent="drawings"
         sub="How a request actually moves through the system, and the problems the BRD was written against."

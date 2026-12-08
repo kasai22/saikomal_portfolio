@@ -45,7 +45,9 @@ import {
   HERO_HEADLINE_LINE_2,
   HERO_PROOF,
   HERO_ROLE,
-  HERO_STACK,
+  HERO_STATUS,
+  HERO_STRENGTHS,
+  HERO_AVAILABILITY,
   HERO_SUBCOPY,
   SOCIALS,
 } from "@/features/home/constants/data";
@@ -275,7 +277,7 @@ export function HeroSection() {
                         className="h-1 w-1 animate-pulse rounded-full bg-brand-light shadow-[0_0_6px_rgba(138,90,10,0.55)]"
                         aria-hidden="true"
                       />
-                      Open to roles
+                      {HERO_STATUS}
                     </span>
                   </FadeIn>
                 </div>
@@ -330,10 +332,10 @@ export function HeroSection() {
                     immediate
                     step={STAGGER.tight}
                     delay={HERO_STAGE.labels}
-                    aria-label="Core stack"
+                    aria-label="Core strengths"
                     className="flex flex-wrap items-center gap-x-2 gap-y-1.5"
                   >
-                    {HERO_STACK.map((stage, i) => (
+                    {HERO_STRENGTHS.map((stage, i) => (
                       <StaggerItem
                         as="li"
                         key={stage}
@@ -373,6 +375,8 @@ export function HeroSection() {
                       </StaggerItem>
                     ))}
                   </Stagger>
+
+                  <p className="t-meta text-ink/62">{HERO_AVAILABILITY}</p>
                 </motion.div>
               </div>
             </ParallaxLayer>
@@ -412,18 +416,22 @@ export function HeroSection() {
                   <ArrowRightIcon className="h-3.5 w-3.5" />
                 </ActionButton>
               </StaggerItem>
-              <StaggerItem distance="nudge">
-                <ActionButton
-                  as="a"
-                  href={CONTACT.resume.href}
-                  download={CONTACT.resume.fileName}
-                  data-cursor="open"
-                  variant="outline"
-                >
-                  Download résumé
-                  <DownloadIcon className="h-3.5 w-3.5" />
-                </ActionButton>
-              </StaggerItem>
+              {/* The résumé button renders only once a résumé that matches this
+                  positioning is on file — see `CONTACT.resume`. */}
+              {CONTACT.resume && (
+                <StaggerItem distance="nudge">
+                  <ActionButton
+                    as="a"
+                    href={CONTACT.resume.href}
+                    download={CONTACT.resume.fileName}
+                    data-cursor="open"
+                    variant="outline"
+                  >
+                    Download résumé
+                    <DownloadIcon className="h-3.5 w-3.5" />
+                  </ActionButton>
+                </StaggerItem>
+              )}
               <StaggerItem distance="nudge">
                 <HoverLink
                   href="#contact"

@@ -6,10 +6,10 @@ export function ReflectionSection() {
   return (
     <section>
       <SectionHeading
-        label="Reflection"
-        title="What This Project"
-        accent="Taught Me"
-        sub="Designing an AI stylist for a luxury brand meant every UX decision doubled as a trust decision."
+        label="Learnings"
+        title="What this project"
+        accent="taught me"
+        sub="Specifying an AI stylist for a luxury brand meant every product decision doubled as a trust decision."
       />
       <AccentCard>
         <div className="space-y-5">

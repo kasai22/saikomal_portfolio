@@ -7,7 +7,12 @@ import { DESIGN_PRINCIPLES, STATUS_COLORS, UI_DECISIONS } from "@/features/case-
 export function DesignSystemSection() {
   return (
     <section>
-      <SectionHeading label="Design System" title="Visual" accent="Language" />
+      <SectionHeading
+        label="Design System"
+        title="Built to be read"
+        accent="under pressure"
+        sub="The interface rules behind the screens — status first, numbers legible, nothing competing with the trip."
+      />
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
         <SurfaceCard>
           <h3 className="mb-4 font-semibold text-ink">Design Principles</h3>

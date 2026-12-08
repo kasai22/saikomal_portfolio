@@ -16,15 +16,16 @@ import { ContactSection } from "@/features/home/components/contact-section";
  * Work-first information architecture. The hero, then six numbered slides,
  * with the running order (and the chapter numbers) in `DECK`:
  *
- *   01  Selected UX & product experience — the five case studies
+ *   01  Product case studies — the five case studies, Kudra first
  *   02  Independent engineering projects — the four shipped builds
  *   03  My approach — Discover → Define → Design → Build → Validate
- *   04  Technical capabilities — and how AI fits into the engineering
+ *   04  Capabilities — product, AI, and the technical depth behind them
  *   05  Professional experience — the four roles, résumé dates
  *   06  Contact
  *
- * The UX work leads and the engineering follows it, so the page reads as a
- * product designer who builds — not as a developer with a design section.
+ * The product work leads and the engineering follows it, so the page reads
+ * as a product manager with design and technical depth — not as a designer
+ * or a developer with a product section.
  *
  * ── Why the hero and the work are one element ───────────────────────────
  * `HeroWorkAssembly` wraps both because the hand-off between them is a single

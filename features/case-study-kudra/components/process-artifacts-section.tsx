@@ -18,8 +18,8 @@ const AFFINITY_CLUSTERS = [
   {
     theme: "Coordination runs on people",
     notes: [
-      "Trips coordinated verbally between fleet and branches",
-      "Call frequency high; information lost in verbal updates",
+      "Trips planned by hand and coordinated verbally",
+      "Updates arrive by phone; detail is lost in verbal handovers",
       "Branches learn about incoming deliveries by phone",
     ],
   },

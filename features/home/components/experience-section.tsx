@@ -5,8 +5,8 @@ import { DECK, SLIDE_INTRO } from "@/features/home/constants/data";
 import { EXPERIENCE } from "@/constants/profile";
 
 /**
- * Slide 05 — professional experience. Four roles with their exact résumé
- * titles and dates, read from `constants/profile.ts`.
+ * Slide 05 — professional experience. Four roles with their confirmed titles
+ * and exact résumé dates, read from `constants/profile.ts`.
  */
 export function ExperienceSection() {
   return (
@@ -20,7 +20,7 @@ export function ExperienceSection() {
         eyebrow={DECK.track.eyebrow}
         title={
           <>
-            Data, then design, then <span className="text-brand-ink">AI products</span>.
+            Data, then design, then <span className="text-brand-ink">product ownership</span>.
           </>
         }
         intro={SLIDE_INTRO.track}

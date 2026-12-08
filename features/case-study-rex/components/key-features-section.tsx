@@ -5,9 +5,9 @@ export function KeyFeaturesSection() {
   return (
     <section>
       <SectionHeading
-        label="Key Features"
-        title="Four Ways In,"
-        accent="One Recommendation Engine"
+        label="Product Surfaces"
+        title="Four ways in,"
+        accent="one recommendation engine"
         sub="Whether a customer converses, steps through a Wizard, uploads inspiration, or simply browses, every path resolves to the same scored, explainable recommendation."
       />
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">

@@ -6,9 +6,9 @@ export function SolutionSection() {
   return (
     <section>
       <SectionHeading
-        label="Solution"
-        title="An Agentic Engine"
-        accent="Behind a Human Experience"
+        label="Product Solution"
+        title="An agentic engine"
+        accent="behind a human experience"
         sub="Every conversational or Wizard interaction is backed by a governed, multi-agent architecture — designed so customers feel a stylist's intuition while the business retains full control."
       />
       <AccentCard className="mb-8">

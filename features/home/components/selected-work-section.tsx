@@ -8,14 +8,14 @@ import { STAGGER } from "@/lib/animations/constants";
 import { CASE_STUDIES, DECK, SLIDE_INTRO, heroSlotFor } from "@/features/home/constants/data";
 
 /**
- * Slide 01 — Selected UX & product experience. All five projects, in résumé
- * order: REX leads as the featured panel, then four compact cards. Editorial
- * hierarchy rather than a uniform grid, and every value on every card comes
- * from `constants/projects.ts` — only Kudra shows figures, because only
- * Kudra has measured outcomes.
+ * Slide 01 — Product case studies. All five projects, strongest product
+ * evidence first: Kudra (live, multi-client) leads as the featured panel,
+ * then REX and three compact cards. Editorial hierarchy rather than a uniform
+ * grid, and every value on every card comes from `constants/projects.ts` —
+ * only Kudra shows figures, because only Kudra has them on record.
  *
  * This is also where the hero lands. Three of these cards — the three with a
- * real product screen, REX, Kudra and ClappIt — carry a numbered image slot
+ * real product screen, Kudra, REX and ClappIt — carry a numbered image slot
  * (`heroSlotFor`), and the matching tile in the hero's visual column travels
  * into it as the reader scrolls. Same project, same image file, one instance
  * of each. The others simply have no slot, and nothing flies into them. The
@@ -32,8 +32,8 @@ export function SelectedWorkSection() {
         eyebrow={DECK.work.eyebrow}
         title={
           <>
-            Five products, from AI recommendations to{" "}
-            <span className="text-brand-ink">fleet operations</span>.
+            Five products, from a live fleet platform to{" "}
+            <span className="text-brand-ink">AI recommendations</span>.
           </>
         }
         intro={SLIDE_INTRO.work}

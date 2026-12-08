@@ -7,10 +7,10 @@ export function OutcomesSection() {
   return (
     <section>
       <SectionHeading
-        label="Scope & Success Metrics"
-        title="Designed to Be"
-        accent="Governed, Not Guessed"
-        sub="As a BRD-driven, pre-launch product, success here is defined by the constraints and metrics built into the design — the guardrails that make the AI stylist trustworthy at scale."
+        label="Requirements in the BRD"
+        title="Governed,"
+        accent="not guessed"
+        sub="REX is pre-launch, so these are not results. They are requirements written into the BRD — the limits, parameters and boundaries the product is built to."
       />
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {OUTCOME_METRICS.map((m, i) => (

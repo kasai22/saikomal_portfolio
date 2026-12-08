@@ -40,12 +40,13 @@ const mono = localFont({
   adjustFontFallback: false,
 });
 
-const SITE_TITLE = `${PROFILE.name} — ${PROFILE.title}`;
+const SITE_TITLE = `${PROFILE.name} — ${PROFILE.jobTitle}`;
 
-// One sentence for search results and link previews. The keywords a hiring
-// search uses are in it because they are true, not as a list.
+// For search results and link previews. The role and the strongest evidence
+// come first, because snippets are cut at around 160 characters; every claim
+// is one the pages make, from `constants/profile.ts`.
 const SITE_DESCRIPTION =
-  "Product Designer and hands-on UX Engineer: enterprise UX, AI product design and data-heavy interfaces — and the React, Next.js and TypeScript front ends that ship them. 5 years across software, data and product design, 4+ in UX.";
+  "Product Manager for AI and platform products in Visakhapatnam (Vizag), India. Owned Kudra, a live B2B fleet platform tracking 250+ vehicles across multiple clients, and the BRD for REX, an agentic AI recommendation engine. Open to in-office roles in Vizag and remote roles.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -56,17 +57,20 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   keywords: [
     "Sai Komal",
-    "Product Designer",
-    "UX Engineer",
-    "Senior UI/UX Engineer",
-    "Front-end development",
-    "React developer",
+    "Product Manager",
+    "AI Product Manager",
+    "Platform Product Manager",
+    "Product Owner",
+    "B2B SaaS",
+    "AI products",
+    "LLM products",
+    "Product discovery",
+    "Business requirements (BRD)",
+    "Fleet management SaaS",
+    "Product Manager Visakhapatnam",
+    "Product Manager Vizag",
+    "UX",
     "Next.js",
-    "TypeScript",
-    "Enterprise UX",
-    "AI product design",
-    "Design systems",
-    "Data-heavy interfaces",
   ],
   authors: [{ name: "Sai Komal", url: SITE_URL }],
   creator: "Sai Komal",

@@ -2,16 +2,18 @@ import { BRAND_NAME } from "@/constants/navigation";
 import { CONTACT, PROFILE } from "@/constants/profile";
 
 /**
- * The page's last line: who, how to reach them, and the résumé — the same
- * details as the résumé header, read from `CONTACT`.
+ * The page's last line: who, how to reach them, and the résumé once one is
+ * on file — the same details as the résumé header, read from `CONTACT`.
  */
 export function Footer() {
   const year = new Date().getFullYear();
-  const links = [
+  const links: { label: string; href: string; external?: boolean; download?: string }[] = [
     { label: CONTACT.email, href: `mailto:${CONTACT.email}` },
     { label: CONTACT.phoneDisplay, href: CONTACT.phoneHref },
     { label: CONTACT.linkedinDisplay, href: CONTACT.linkedin, external: true },
-    { label: "Résumé (PDF)", href: CONTACT.resume.href, download: CONTACT.resume.fileName },
+    ...(CONTACT.resume
+      ? [{ label: "Résumé (PDF)", href: CONTACT.resume.href, download: CONTACT.resume.fileName }]
+      : []),
   ];
 
   return (

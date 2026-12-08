@@ -7,7 +7,12 @@ import { WORKFLOW_STEPS } from "@/features/case-study-kudra/constants/data";
 export function CoreWorkflowSection() {
   return (
     <section>
-      <SectionHeading label="Core Workflow" title="The Trip" accent="Lifecycle" />
+      <SectionHeading
+        label="Digital Trip Planning"
+        title="The trip,"
+        accent="step by step"
+        sub="The manual process, rebuilt as seven digital steps — from planning a trip to reporting on it."
+      />
       <div className="relative">
         <div
           className="absolute bottom-10 left-[19px] top-10 hidden w-0.5 bg-gradient-to-b from-[color:var(--accent)] to-transparent lg:block"

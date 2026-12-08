@@ -8,8 +8,13 @@ import { VT } from "@/lib/view-transition";
 import { useParallaxTier, useSectionScroll } from "@/hooks/use-scroll-tier";
 import Image from "next/image";
 import { BackToPortfolioLink } from "@/components/case-study/back-to-portfolio-link";
-import { HERO_METADATA, HERO_STATS } from "@/features/case-study-kudra/constants/data";
-import { KUDRA_OUTCOMES } from "@/constants/profile";
+import {
+  HERO_METADATA,
+  HERO_QUOTE,
+  HERO_STATS,
+  HERO_SUMMARY,
+  HERO_TAG,
+} from "@/features/case-study-kudra/constants/data";
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -33,23 +38,14 @@ export function HeroSection() {
           <div>
             <div className="mb-4 flex items-center gap-3">
               <span className="rounded-full border border-[color:var(--accent-border)] bg-[color:var(--accent-subtle)] px-4 py-1 text-[11px] font-semibold uppercase tracking-widest text-[color:var(--accent)]">
-                Logistics / Fleet Management SaaS
+                {HERO_TAG}
               </span>
             </div>
             <h1 style={{ viewTransitionName: VT.title }} className="t-display mb-3 text-[color:var(--accent)]">
               Kudra
             </h1>
-            <p className="mb-4 text-[13px] italic text-ink/60">
-              &quot;Fleet operations ran on phone calls and spreadsheets — every trip status
-              required someone to pick up the phone.&quot;
-            </p>
-            <p className="mb-8 max-w-lg text-[13px] leading-relaxed text-ink/70">
-              Creating a trip meant re-entering the same details by hand, coordination happened
-              over calls, WhatsApp and paper, and destination branches routinely had no warning
-              before a vehicle arrived. Kudra replaced that with a single, structured trip
-              management system — cutting trip-creation effort by {KUDRA_OUTCOMES[0].value} and
-              manual operational effort by {KUDRA_OUTCOMES[1].value}.
-            </p>
+            <p className="mb-4 text-[13px] italic text-ink/60">&ldquo;{HERO_QUOTE}&rdquo;</p>
+            <p className="mb-8 max-w-lg text-[13px] leading-relaxed text-ink/70">{HERO_SUMMARY}</p>
 
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               {HERO_METADATA.map((m) => (

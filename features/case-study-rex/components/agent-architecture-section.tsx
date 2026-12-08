@@ -6,9 +6,9 @@ export function AgentArchitectureSection() {
   return (
     <section>
       <SectionHeading
-        label="Underlying Architecture"
-        title="Orchestrated Agents,"
-        accent="One Trusted Voice"
+        label="System Architecture"
+        title="Orchestrated agents,"
+        accent="one trusted voice"
         sub="No single agent talks to the customer directly. Every response is assembled by an Orchestrator and validated before it ever reaches the chat, Wizard, or Try-On panel."
       />
       <SurfaceCard>

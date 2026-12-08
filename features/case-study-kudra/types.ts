@@ -20,19 +20,9 @@ export interface ResearchArea {
   desc: string;
 }
 
-export interface ResearchStat {
-  v: string;
-  l: string;
-}
-
 export interface KeyInsight {
   num: string;
   title: string;
-  desc: string;
-}
-
-export interface UxGoal {
-  goal: string;
   desc: string;
 }
 
@@ -51,11 +41,6 @@ export interface WorkflowStep {
 export interface LifecycleState {
   state: string;
   desc: string;
-}
-
-export interface BalancingFactor {
-  f: string;
-  v: string;
 }
 
 export interface DesignPrinciple {
@@ -108,4 +93,27 @@ export interface FutureScopeItem {
 export interface Deliverable {
   d: string;
   icon: string;
+}
+
+export interface OverviewPoint {
+  label: string;
+  value: string;
+}
+
+export interface ProductRequirement {
+  title: string;
+  detail: string;
+}
+
+export interface ProductDecision {
+  decision: string;
+  /** The evidence or constraint behind it. */
+  why: string;
+  /** What it changed downstream — in the product, the data or the build. */
+  implication: string;
+}
+
+export interface Collaborator {
+  who: string;
+  role: string;
 }

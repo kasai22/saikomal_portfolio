@@ -36,35 +36,39 @@ export const CONTACT_EMAIL = CONTACT.email;
 
 export const HERO_EYEBROW = PROFILE.name;
 export const HERO_ROLE = PROFILE.title;
-export const HERO_HEADLINE_LINE_1 = "Designing intelligent products.";
-export const HERO_HEADLINE_LINE_2 = "Engineering experiences that work.";
+/** The status pill beside the name — the ask, stated before anything else. */
+export const HERO_STATUS = "Open to Product Manager roles";
+// The non-breaking space keeps "for AI" together, so a phone never ends
+// the line on a lone "AI".
+export const HERO_HEADLINE_LINE_1 = "Product Manager for\u00A0AI";
+export const HERO_HEADLINE_LINE_2 = "and platform products.";
 export const HERO_SUBCOPY = PROFILE.intro;
-export const HERO_STACK = PROFILE.stackLine;
+/** What the work is — read as a row of strengths, not a tool list. */
+export const HERO_STRENGTHS = PROFILE.strengths;
+export const HERO_AVAILABILITY = PROFILE.availability.short;
 
-/** Proof chips under the hero headline — résumé facts, nothing rounded up. */
+/** Proof chips under the hero headline — confirmed facts, nothing rounded up. */
 export const HERO_PROOF = [
-  { value: HOME_METRICS.overall.value, label: "Years · software, data & design" },
-  { value: HOME_METRICS.ux.value, label: "Years in UX" },
-  {
-    value: String(PROJECT_COUNTS.ux + PROJECT_COUNTS.engineering),
-    label: "Products designed or built",
-  },
+  { value: HOME_METRICS.product.value, label: "Years in product" },
+  { value: HOME_METRICS.vehicles.value, label: "Vehicles live · Kudra" },
+  { value: HOME_METRICS.overall.value, label: "Years overall" },
 ];
 
 /** The design-to-ship loop, drawn as a track in the hero. */
-export const HERO_LOOP = ["Research", "Design", "Build", "Ship"];
+export const HERO_LOOP = ["Discover", "Define", "Build", "Ship"];
 
 /**
  * The full set of headline numbers, shown once in the snapshot strip after
- * the work: four résumé figures and two counts of what is on this site.
+ * the work: career facts, Kudra's live deployment and reported outcomes, and
+ * one count of what is on this site.
  */
 export const SNAPSHOT_METRICS = [
+  HOME_METRICS.product,
   HOME_METRICS.overall,
-  HOME_METRICS.ux,
+  HOME_METRICS.vehicles,
   HOME_METRICS.trip,
   HOME_METRICS.ops,
-  { value: String(PROJECT_COUNTS.ux), label: "UX & product projects" },
-  { value: String(PROJECT_COUNTS.engineering), label: "Independent engineering projects" },
+  { value: String(PROJECT_COUNTS.ux), label: "Product case studies" },
 ];
 
 /* ------------------------------------------------------------------ *
@@ -73,14 +77,14 @@ export const SNAPSHOT_METRICS = [
  * here so resequencing is a change in one place.
  * ------------------------------------------------------------------ */
 export const DECK = {
-  work: { chapter: "01", eyebrow: "Selected UX & product experience" },
+  work: { chapter: "01", eyebrow: "Product case studies" },
   engineering: { chapter: "02", eyebrow: "Independent engineering projects" },
   /**
    * The method. Rendered by the design machine — the five steps drawn as one
    * apparatus — so the method is stated once on the page, not twice.
    */
   approach: { chapter: "03", eyebrow: "My approach" },
-  capabilities: { chapter: "04", eyebrow: "Technical capabilities" },
+  capabilities: { chapter: "04", eyebrow: "Capabilities" },
   track: { chapter: "05", eyebrow: "Professional experience" },
   ask: { chapter: "06", eyebrow: "Contact" },
   /**
@@ -100,14 +104,14 @@ export const DECK = {
 
 /** Slide-level supporting lines — one sentence each, no more. */
 export const SLIDE_INTRO = {
-  work: "AI recommendations, enterprise HR, fleet operations, cloud infrastructure and a public-sector website — from research to high-fidelity interfaces.",
+  work: "A live B2B fleet platform I owned as Product Owner, the AI recommendation engine whose requirements I own — then enterprise HR, cloud infrastructure and public-sector work.",
   engineering:
     "Products I design, build, and ship — taken from product requirements to a deployed web application.",
   approach:
     "Discover, Define, Design, Build, Validate — the five steps drawn as the apparatus they make up: a problem in one end, a working product out of the other.",
-  capabilities: `${CAREER_YEARS.overall} years across software, data and product design, including ${CAREER_YEARS.ux} in UX — and the front-end, data and AI-assisted engineering that turn a design into a working product.`,
+  capabilities: `Product management first — discovery, requirements and AI product decisions — backed by ${CAREER_YEARS.overall} years across software, data and product work, so technical trade-offs get reviewed with engineering rather than handed off.`,
   track: "Four roles, one direction of travel — data, to design, to owning the product.",
-  ask: "Open to Senior UI/UX Engineer, UX Engineer and Product Designer roles. The form opens your email client with the message ready to send.",
+  ask: "Open to Product Manager roles in AI, platform and B2B SaaS products. The form opens your email client with the message ready to send.",
   system:
     "Not three handoffs on the way to a product. One loop, and the experience is what comes out of it.",
   build: "An interface is not drawn, it is assembled. This is the order the pieces go in.",
@@ -119,7 +123,7 @@ export const SLIDE_INTRO = {
 /** Quick-scan facts, also read by the JSON-LD graph and FIG. 01. */
 export const RECRUITER_SNAPSHOT = {
   frontEnd: "React, Next.js, TypeScript, Tailwind",
-  availability: "Open to new roles",
+  availability: HERO_STATUS,
 };
 
 /* ------------------------------------------------------------------ *

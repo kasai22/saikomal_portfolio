@@ -5,7 +5,7 @@ import { CHALLENGES } from "@/features/case-study-kudra/constants/data";
 export function ChallengesSection() {
   return (
     <section>
-      <SectionHeading label="Challenges" title="What Made This" accent="Hard" />
+      <SectionHeading label="Delivery Challenges" title="What made this" accent="hard" />
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
         {CHALLENGES.map((c) => (
           <SurfaceCard key={c.ch}>

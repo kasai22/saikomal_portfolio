@@ -7,8 +7,9 @@ import { DECK, SLIDE_INTRO } from "@/features/home/constants/data";
 import { AI_PRACTICE, CAPABILITIES } from "@/constants/profile";
 
 /**
- * Slide 04 — Technical capabilities: five groups, each with what it is used
- * for, then one plain statement of how AI fits into the engineering work —
+ * Slide 04 — Capabilities: product management and AI product thinking first,
+ * then the UX, data and engineering depth behind them, each with what it is
+ * used for, then one plain statement of how AI fits into the work —
  * because "uses AI" means very different things, and the difference is the
  * part a hiring team needs.
  *
@@ -27,7 +28,7 @@ export function CapabilitiesSection() {
         eyebrow={DECK.capabilities.eyebrow}
         title={
           <>
-            Design and engineering, <span className="text-brand-ink">in one practice</span>.
+            Product judgement, <span className="text-brand-ink">with technical depth</span>.
           </>
         }
         intro={SLIDE_INTRO.capabilities}
@@ -59,8 +60,8 @@ export function CapabilitiesSection() {
         <StaggerItem as="li">
           <Panel level={1} className="corner-ticks flex h-full flex-col justify-between gap-4 p-5">
             <p className="t-body text-ink/65">
-              The evidence for each group is on this page: the case studies for design, and the
-              engineering pages for code, integration and deployment.
+              The evidence for each group is on this page: the Kudra and REX case studies for
+              product and AI work, and the engineering pages for code, integration and deployment.
             </p>
             <a
               href="#engineering"
@@ -78,8 +79,8 @@ export function CapabilitiesSection() {
           <span className="t-label text-ink/50">Claude · ChatGPT</span>
         </div>
         <p className="t-body mt-2 max-w-2xl text-ink/65">
-          AI tools accelerate implementation. I remain responsible for understanding the code,
-          assessing the output, integrating the change and validating that it works.
+          AI tools accelerate research, documentation and implementation. I remain responsible
+          for the requirements, for assessing the output, and for validating that it works.
         </p>
         <Stagger
           as="ol"

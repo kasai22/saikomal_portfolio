@@ -12,10 +12,10 @@ export function AiStatesSection() {
   return (
     <section>
       <SectionHeading
-        label="AI Response & Error States"
-        title="Designing for when the AI"
+        label="Uncertainty, Failure & Recovery"
+        title="Requirements for when the AI"
         accent="isn't sure"
-        sub="The response and error states were defined alongside the happy path, so trust holds up when the system is slow, uncertain or wrong — not only when it is right."
+        sub="Uncertain, empty and failed outcomes were specified alongside the happy path — so trust holds up when the system is slow, uncertain or wrong, not only when it is right."
       />
       <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {AI_STATES.map((item, i) => (

@@ -12,11 +12,11 @@ const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
 export function HighFidelitySection() {
   return (
     <section>
-      <SectionHeading label="High Fidelity Design" title="The Final" accent="Platform" />
+      <SectionHeading label="The Live Platform" title="The product" accent="in production" />
       <p className="mb-8 max-w-2xl text-ink/65">
-        The final UI adopted a clean enterprise SaaS aesthetic — dark layouts, structured cards,
-        clear status indicators, and analytics-first interfaces prioritizing active trips,
-        vehicle statuses, and fleet performance metrics.
+        Screens from the platform: live tracking, the vehicle and device registry, vehicle
+        reports, and the dashboard that gives fleet managers the status of every trip and
+        vehicle at a glance.
       </p>
 
       <div className="mb-3 overflow-hidden rounded-sm border border-ink/12 shadow-sm">
@@ -29,8 +29,7 @@ export function HighFidelitySection() {
         />
       </div>
       <p className="mb-10 text-center text-[11px] text-ink/60">
-        Live Fleet Operations Dashboard — 84 vehicles, real-time status tiles, active trip
-        monitoring
+        Fleet operations dashboard — real-time status tiles and active trip monitoring
       </p>
 
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">

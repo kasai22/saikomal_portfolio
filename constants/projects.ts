@@ -1,7 +1,7 @@
-import { KUDRA_OUTCOMES } from "@/constants/profile";
+import { KUDRA_DEPLOYMENT, KUDRA_OUTCOMES } from "@/constants/profile";
 
 /**
- * Every project on the site — the five UX and product case studies, and the
+ * Every project on the site — the five product case studies, and the
  * four independent engineering projects — with the metadata the home page,
  * the case-study heroes, the sitemap and the page metadata all read.
  *
@@ -50,28 +50,58 @@ export interface UxProject {
 
 export const UX_PROJECTS: UxProject[] = [
   {
+    id: "kudra",
+    href: "/case-study/kudra",
+    name: "Kudra",
+    subtitle: "Fleet & Trip Management Platform",
+    timeline: "2025–2026",
+    context: "ONDL",
+    role: "Product Owner",
+    summary:
+      "Owned a B2B fleet platform from field research to a live, multi-client deployment: manual trip planning became a digital workflow, and in-vehicle tracking with a central dashboard improved driver–fleet manager coordination.",
+    focus: [
+      "Product ownership",
+      "Field research",
+      "Digital trip planning",
+      "Vehicle tracking",
+      "Live B2B deployment",
+    ],
+    metrics: [{ value: KUDRA_DEPLOYMENT.value, label: "Vehicles tracked live" }, ...KUDRA_OUTCOMES],
+    image: {
+      src: "/figmaAssets/kudra-dashboard.png",
+      alt: "Kudra fleet operations dashboard",
+      width: 1917,
+      height: 1020,
+    },
+    accent: "#956807",
+    depth: "full",
+    readMins: 9,
+    seoDescription:
+      "Product case study: Kudra, a live B2B fleet and trip-management platform — field research with drivers and fleet managers, manual-to-digital trip planning, in-vehicle tracking and a central dashboard. 250+ vehicles tracked across multiple clients.",
+  },
+  {
     id: "rex",
     href: "/case-study/rex",
     name: "REX",
     subtitle: "AI Recommendation & Product Intelligence",
     timeline: "2026",
     context: "Onliest",
-    role: "UX Designer",
+    role: "AI Product Manager",
     summary:
-      "Designed conversational and personalised recommendation journeys, multilingual inputs and inspiration-image discovery — and the confidence signalling, ranking rationale and recovery states that make an AI's answer something a customer can trust.",
+      "Owned the BRD for an agentic AI stylist and recommendation engine — orchestrated agents, tiered LLM routing, per-product-line scoring and hallucination guardrails — and defined how it behaves when confidence is low, nothing matches or something fails.",
     focus: [
-      "Confidence signalling",
-      "Ranking rationale",
-      "Low-confidence & no-result states",
-      "Loading, error & recovery",
-      "Human-AI interaction",
+      "BRD ownership",
+      "AI product requirements",
+      "Tiered LLM routing",
+      "Hallucination guardrails",
+      "Confidence & fallback behaviour",
     ],
     image: { src: "/rex/rex-hero.svg", alt: "REX AI stylist interface", width: 1920, height: 1200 },
     accent: "#8B6C32",
     depth: "full",
     readMins: 8,
     seoDescription:
-      "AI product design case study: REX, a conversational recommendation engine — confidence signalling, ranking rationale, low-confidence, no-result and recovery states, and human-AI interaction patterns.",
+      "AI product management case study: REX, an agentic recommendation engine (pre-launch) — BRD ownership, agent orchestration, tiered LLM routing, scoring, hallucination guardrails, and low-confidence, no-result and recovery behaviour.",
   },
   {
     id: "hr-admin",
@@ -80,7 +110,7 @@ export const UX_PROJECTS: UxProject[] = [
     subtitle: "Enterprise HRMS",
     timeline: "2026",
     context: "Onliest",
-    role: "UX Designer",
+    role: "AI Product Manager",
     summary:
       "Designed role-based Admin, Manager and Employee workflows for attendance, leave, onboarding and approvals — with exception handling, bulk actions, audit trails and accessible table and form patterns.",
     focus: [
@@ -96,36 +126,6 @@ export const UX_PROJECTS: UxProject[] = [
     readMins: 3,
     seoDescription:
       "Enterprise UX project: Onliest HR Admin, an internal HRMS — role-based Admin, Manager and Employee workflows for attendance, leave, onboarding and approvals, with audit trails and accessible data entry.",
-  },
-  {
-    id: "kudra",
-    href: "/case-study/kudra",
-    name: "Kudra",
-    subtitle: "Fleet & Trip Management",
-    timeline: "2025–2026",
-    context: "ONDL",
-    role: "Product Owner & UX Designer",
-    summary:
-      "Led UX across trip creation, driver and vehicle assignment, fuel tracking and fleet monitoring — field research with drivers, dispatchers and supervisors turned call-and-spreadsheet coordination into one trip-centric system.",
-    focus: [
-      "Field research",
-      "Trip lifecycle",
-      "Fleet dashboards",
-      "Data-heavy interfaces",
-      "Operational decision-making",
-    ],
-    metrics: [...KUDRA_OUTCOMES],
-    image: {
-      src: "/figmaAssets/kudra-dashboard.png",
-      alt: "Kudra fleet operations dashboard",
-      width: 1917,
-      height: 1020,
-    },
-    accent: "#956807",
-    depth: "full",
-    readMins: 9,
-    seoDescription:
-      "Enterprise SaaS case study: Kudra, a fleet and trip management platform — field research, trip lifecycle, fleet dashboards and data-heavy interfaces. Trip-creation effort down 20%, manual operational effort down 30%.",
   },
   {
     id: "clappit",

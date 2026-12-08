@@ -1,9 +1,13 @@
 /**
  * The professional record — the single source of truth for every fact about
- * Sai Komal that appears on this site: identity, contact details, employment
- * dates, headline numbers and capabilities.
+ * Sai Komal that appears on this site: identity, positioning, availability,
+ * contact details, employment dates, headline numbers and capabilities.
  *
- * Source: the latest résumé (Nov 2026). Nothing in this file is rounded up,
+ * Sources: the Nov 2026 résumé for dates, employers and the Kudra 20% / 30%
+ * figures; Sai's written confirmation (Dec 2026) for the current titles
+ * (ONDL — Product Owner, Onliest — AI Product Manager), the Kudra deployment
+ * (live, multiple clients, 250+ vehicles tracked), the vehicle-tracking
+ * rollout, location and US-time overlap. Nothing in this file is rounded up,
  * inferred or invented. If a fact changes, change it here; every page,
  * timeline, card, metadata block and JSON-LD graph reads from this module, so
  * there is no second copy to forget.
@@ -14,34 +18,51 @@
  */
 
 /* ------------------------------------------------------------------ *
- * Identity
+ * Identity and positioning
  * ------------------------------------------------------------------ */
 
 export const PROFILE = {
   name: "Sai Komal",
   legalName: "Chunduri Sai Komal",
-  /** The résumé designation, verbatim. */
-  designation: "Product Designer | UX Engineer | Front-end Development",
-  /** The short title used in the hero, page titles and metadata. */
-  title: "Product Designer & UX Engineer",
-  headline: "Designing intelligent products. Engineering experiences that work.",
+  /** The target role, as a recruiter should read it first. */
+  designation: "Product Manager | AI & Platform Products",
+  /** The short title used in the hero, page titles, footer and metadata. */
+  title: "Product Manager · AI & Platform",
+  /** Plain form of the title, for metadata and structured data. */
+  jobTitle: "Product Manager, AI & Platform Products",
   intro:
-    "I design enterprise products, understand the systems behind them, and independently build the front-end experiences that bring them to life. My work spans UX strategy, AI-powered products, React and Next.js development, and data-driven interfaces.",
+    "I take products from an operational problem to a live workflow — Kudra, a fleet platform now tracking 250+ vehicles across multiple clients — and write the requirements behind AI systems like REX. A background in UX, front-end engineering and SQL means I work directly with customers and with engineers.",
   /**
-   * The professional summary. The five-year figure is software, data and
-   * product design together — it is not five years of front-end engineering.
+   * The professional summary. "2+ years" is the continuous run of product
+   * roles — ONDL from November 2024, then Onliest from May 2026 — counted
+   * once, with no overlap double-counted. The five-year figure is software,
+   * data and product work together since July 2021.
    */
   summary:
-    "Product Designer and hands-on UX Engineer with 5 years across software, data work, and product design, including 4+ years in UX. Independently builds web applications using React, Next.js, TypeScript, and Tailwind CSS; integrates backend services and APIs; and brings strong SQL capabilities. Combines enterprise UX, systems thinking, and AI-assisted development.",
+    "Product Manager for AI and platform products, with 2+ years in product roles: Product Owner for Kudra, a B2B fleet and trip-management platform now live with multiple clients, and AI Product Manager at Onliest, owning the business requirements for REX, an agentic AI recommendation engine. 5 years across software, data and product work, with a hands-on UX, SQL and front-end engineering background.",
   location: "Visakhapatnam, India",
+  /**
+   * Where and how Sai can work — confirmed by Sai. No relocation is offered
+   * and no fixed number of overlap hours is stated, deliberately.
+   */
+  availability: {
+    base: "Based in Visakhapatnam (Vizag), India",
+    workModel: "Open to in-office opportunities in Vizag and remote opportunities",
+    overlap: "Flexible hours for US-time overlap",
+    /** One line for the hero and the contact slide. */
+    short: "Vizag, India · In-office in Vizag or remote · US-time overlap",
+  },
   education: {
     degree: "B.Tech in Mechanical Engineering",
     school: "Vellore Institute of Technology",
     period: "2017 – 2021",
   },
-  /** Shown under the hero headline. */
-  stackLine: ["React", "Next.js", "TypeScript", "SQL", "Figma", "Claude"],
+  /** Shown under the hero headline — what the work is, not the tools. */
+  strengths: ["Discovery", "Requirements", "AI products", "B2B SaaS", "UX & engineering"],
 } as const;
+
+/** "Based in Visakhapatnam (Vizag), India. Open to … . Flexible hours …." */
+export const AVAILABILITY_SENTENCE = `${PROFILE.availability.base}. ${PROFILE.availability.workModel}, with flexible hours for US-time overlap.`;
 
 /* ------------------------------------------------------------------ *
  * Contact — from the résumé header.
@@ -56,11 +77,15 @@ export const CONTACT = {
   linkedinDisplay: "linkedin.com/in/chsk1999",
   github: "https://github.com/kasai22",
   /**
-   * The downloadable résumé — the Nov 2026 edition ("Product Designer | UX
-   * Engineer | Front-end Development"). Every Resume button on the site
-   * points here; replace the file at this path when the résumé changes.
+   * The downloadable résumé. Hidden (`null`) until Sai supplies the Product
+   * Manager edition: the only PDF on file (`public/SaiKomal_Resume.pdf`, Nov
+   * 2026) is headed "Product Designer | UX Engineer | Front-end Development"
+   * and contradicts the rest of the site. Every Résumé link on the site
+   * renders only when this is set, so restoring it is a one-line change:
+   *
+   *   resume: { href: "/SaiKomal_Resume.pdf", fileName: "SaiKomal_Resume.pdf" },
    */
-  resume: { href: "/SaiKomal_Resume.pdf", fileName: "SaiKomal_Resume.pdf" },
+  resume: null as { href: string; fileName: string } | null,
 } as const;
 
 export type SocialPlatform = "github" | "linkedin" | "x" | "discord" | "slack";
@@ -110,30 +135,32 @@ export const EXPERIENCE: Employment[] = [
   {
     id: "onliest",
     company: "Onliest",
-    role: "UX Designer",
+    role: "AI Product Manager",
     location: "Visakhapatnam, India",
     start: { year: 2026, month: 5 },
     end: null,
     summary: [
-      "Designed REX, an AI recommendation product, from requirements through user flows, interaction models, wireframes and high-fidelity prototypes.",
-      "Defined the AI response and error states — low-confidence, no-result, cold-start, loading, empty and recovery scenarios.",
-      "Built reusable Figma patterns across the Marketplace, HR Admin and Revenue products.",
+      "Own the Business Requirements Document for REX, an AI recommendation and product-design engine, and translate it into the conversational, guided-wizard and try-on product flows.",
+      "Specified the AI product requirements in the BRD — agent orchestration, tiered LLM routing by customer tier, per-product-line scoring and hallucination guardrails — working with the CTO, the AI/ML lead and the GenAI/RAG lead.",
+      "Defined how the product behaves when the AI is uncertain or fails: low-confidence, no-result, cold-start, loading, empty and recovery behaviour.",
+      "Shaped role-based workflows for Onliest HR Admin and reusable patterns across the Marketplace, HR Admin and Revenue products.",
     ],
-    focus: ["AI product design", "Human-AI interaction", "Conversational UX", "Reusable systems"],
+    focus: ["AI product requirements", "BRD ownership", "LLM routing & guardrails", "Human-AI interaction"],
   },
   {
     id: "ondl",
     company: "ONDL",
-    role: "Product Owner & UX Designer",
+    role: "Product Owner",
     location: "Visakhapatnam, India",
     start: { year: 2024, month: 11 },
     end: { year: 2026, month: 5 },
     summary: [
-      "Owned product and UX workflows for Kudra, a fleet and trip platform covering trip creation, driver assignment, vehicle allocation, fuel tracking and monitoring.",
-      "Conducted field research with drivers, dispatchers and fleet supervisors.",
-      "Workflow consolidation reduced trip-creation effort by 20% and manual operational effort by 30%.",
+      "Owned product and UX workflows for Kudra, a B2B fleet and trip-management platform: trip planning, driver assignment, vehicle allocation, fuel tracking and monitoring.",
+      "Ran field research with drivers, dispatchers and fleet supervisors to understand how trips were planned and coordinated over the phone.",
+      "Replaced manual trip planning with a digital trip-planning workflow, and improved driver–fleet manager coordination through in-vehicle tracking devices and a centralised tracking dashboard.",
+      "Live with multiple clients — 250+ vehicles tracked through the dashboard. Workflow consolidation reduced trip-creation effort by 20% and manual operational effort by 30%.",
     ],
-    focus: ["Enterprise SaaS", "Operational dashboards", "Product ownership", "Field research"],
+    focus: ["B2B SaaS platform", "Product ownership", "Field research", "Live deployment"],
   },
   {
     id: "sweya",
@@ -143,11 +170,11 @@ export const EXPERIENCE: Employment[] = [
     start: { year: 2022, month: 10 },
     end: { year: 2024, month: 11 },
     summary: [
-      "Designed enterprise products from research and information architecture through user flows, wireframes, prototypes and high-fidelity interfaces.",
-      "Conducted interviews, usability tests and stakeholder workshops.",
+      "Took enterprise products from research and information architecture through user flows, wireframes, prototypes and high-fidelity interfaces.",
+      "Ran interviews, usability tests and stakeholder workshops — including the stakeholder research that reframed the Hindustan Shipyard redesign.",
       "Created reusable components and design-system patterns.",
     ],
-    focus: ["Enterprise UX", "Design systems", "Research", "Interaction design"],
+    focus: ["Enterprise UX", "User research", "Stakeholder workshops", "Design systems"],
   },
   {
     id: "oracle",
@@ -160,7 +187,7 @@ export const EXPERIENCE: Employment[] = [
       "Built enterprise data-integration and reporting solutions, working with SQL, APIs, business workflows and data dependencies.",
       "Developed internal reporting tools that improved access to business data and supported enterprise workflows.",
     ],
-    focus: ["SQL", "Data workflows", "Reporting", "Data dependencies"],
+    focus: ["SQL", "APIs", "Data workflows", "Reporting"],
   },
 ];
 
@@ -201,16 +228,28 @@ export function isoYearMonth(value: YearMonth): string {
  * ------------------------------------------------------------------ */
 
 export const CAREER_YEARS = {
-  /** Software, data and product design together — since July 2021. */
+  /** Software, data and product work together — since July 2021. */
   overall: "5",
-  /** UX roles only — since October 2022. */
-  ux: "4+",
+  /**
+   * Product roles only: ONDL (Product Owner, from November 2024) and Onliest
+   * (AI Product Manager, from May 2026) — one continuous run, counted once.
+   */
+  product: "2+",
 } as const;
 
 /**
- * Kudra's two measured outcomes. These are the only performance figures on
- * the site; the case study, the home card and the experience list all read
- * them from here.
+ * Kudra's live deployment, as confirmed by Sai: in production with multiple
+ * clients, 250+ vehicles tracked through the dashboard. No client names,
+ * client count or adoption rate are on record, so none are given.
+ */
+export const KUDRA_DEPLOYMENT = {
+  value: "250+",
+  label: "Vehicles tracked live, across multiple clients",
+} as const;
+
+/**
+ * Kudra's two reported outcomes, from the résumé. Their measurement method is
+ * not on record, so no page describes one. Awaiting Sai's final verification.
  */
 export const KUDRA_OUTCOMES = [
   { value: "20%", label: "Less trip-creation effort" },
@@ -218,13 +257,13 @@ export const KUDRA_OUTCOMES = [
 ] as const;
 
 /**
- * The six figures the home page leads with — every one either a résumé fact
- * or a count of what is actually on this site. Project counts are filled in
- * by `constants/projects.ts`, so they cannot drift from the lists.
+ * The figures the home page leads with — every one either a résumé fact, a
+ * fact Sai has confirmed, or a count of what is on this site.
  */
 export const HOME_METRICS = {
-  overall: { value: CAREER_YEARS.overall, label: "Years across software, data & product design" },
-  ux: { value: CAREER_YEARS.ux, label: "Years in UX" },
+  product: { value: CAREER_YEARS.product, label: "Years in product roles" },
+  overall: { value: CAREER_YEARS.overall, label: "Years across software, data & product" },
+  vehicles: { value: KUDRA_DEPLOYMENT.value, label: "Vehicles tracked live — Kudra" },
   trip: { value: KUDRA_OUTCOMES[0].value, label: "Less trip-creation effort — Kudra" },
   ops: { value: KUDRA_OUTCOMES[1].value, label: "Less manual operational effort — Kudra" },
 } as const;
@@ -242,6 +281,32 @@ export interface CapabilityGroup {
 }
 
 export const CAPABILITIES: CapabilityGroup[] = [
+  {
+    id: "product",
+    title: "Product management",
+    description: "From an operational problem to a live workflow — evidenced in the Kudra and REX case studies.",
+    items: [
+      "Customer & field research",
+      "Workflow analysis",
+      "Requirements & BRDs",
+      "Product decisions & trade-offs",
+      "Engineering & stakeholder collaboration",
+      "Jira · Notion · Miro",
+    ],
+  },
+  {
+    id: "ai-product",
+    title: "AI product thinking",
+    description: "What an AI product has to guarantee before it reaches a customer — specified in the REX BRD.",
+    items: [
+      "Agent orchestration",
+      "Tiered LLM routing",
+      "RAG & GenAI concepts",
+      "Scoring & confidence",
+      "Hallucination guardrails",
+      "Fallback & recovery behaviour",
+    ],
+  },
   {
     id: "frontend",
     title: "Front-end engineering",
@@ -291,8 +356,8 @@ export const CAPABILITIES: CapabilityGroup[] = [
   },
   {
     id: "design",
-    title: "Product design & design systems",
-    description: "Enterprise UX — from research to a system other people can build on.",
+    title: "UX & product design",
+    description: "Enterprise UX — from research to flows and a system other people can build on.",
     items: [
       "Figma (Variables, Components, Variants)",
       "Design systems",
@@ -306,11 +371,11 @@ export const CAPABILITIES: CapabilityGroup[] = [
 ];
 
 /**
- * How AI fits into the engineering work. Stated once, plainly, because the
+ * How AI fits into the work. Stated once, plainly, because the
  * distinction matters to anyone hiring for it.
  */
 export const AI_PRACTICE = {
-  title: "How I use AI in engineering",
+  title: "How I use AI in my work",
   points: [
     {
       label: "Frame",
@@ -320,7 +385,7 @@ export const AI_PRACTICE = {
     {
       label: "Generate",
       detail:
-        "Claude and ChatGPT accelerate implementation — scaffolding, boilerplate, and first drafts of components and queries.",
+        "Claude and ChatGPT accelerate research, first drafts of documents, and implementation — scaffolding, boilerplate, and first drafts of components and queries.",
     },
     {
       label: "Review",

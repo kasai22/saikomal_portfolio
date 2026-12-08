@@ -6,10 +6,10 @@ export function OverviewSection() {
   return (
     <section>
       <SectionHeading
-        label="Overview"
-        title="A Personal AI"
-        accent="Stylist, Not a Search Bar"
-        sub="REX was built to make discovering and designing the perfect saree feel effortless, personal, and inspiring — for a platform where trust and craftsmanship matter as much as technology."
+        label="Product Overview"
+        title="A personal AI stylist,"
+        accent="not a search bar"
+        sub="An AI product for a platform where trust and craftsmanship matter as much as technology — and where a confidently wrong answer costs more than no answer."
       />
       <AccentCard className="mb-8">
         <p className="text-[15px] leading-relaxed text-ink/80">{OVERVIEW_INTRO}</p>

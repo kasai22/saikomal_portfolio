@@ -5,7 +5,7 @@ import { LIFECYCLE_STATES } from "@/features/case-study-kudra/constants/data";
 export function UserFlowSection() {
   return (
     <section>
-      <SectionHeading label="User Flow" title="Trip" accent="Lifecycle States" />
+      <SectionHeading label="Trip Lifecycle" title="Trip" accent="lifecycle states" />
       <AccentCard>
         <p className="mb-8 max-w-xl text-[13px] text-ink/70">
           The lifecycle was intentionally simplified to improve operational clarity and reduce

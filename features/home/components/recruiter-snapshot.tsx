@@ -7,11 +7,11 @@ import { CONTACT } from "@/constants/profile";
 
 /**
  * The thirty-second version, for anyone scanning rather than reading: the
- * six headline numbers, with the résumé one click away.
+ * six headline numbers, with the résumé one click away once it is on file.
  *
- * Four are résumé facts — five years across software, data and product
- * design, 4+ of them in UX, and Kudra's two measured outcomes — and two are
- * counts of what is on this page. Nothing else on the site is a figure.
+ * Two are career facts (product roles, overall), three are Kudra's — its live
+ * deployment and its two reported outcomes — and one is a count of what is
+ * on this page. Every figure is read from `constants/profile.ts`.
  *
  * It follows the work rather than interrupting the approach to it, so it
  * summarises evidence the reader has just seen instead of asserting it first.
@@ -30,16 +30,18 @@ export function RecruiterSnapshot() {
             </div>
           ))}
         </dl>
-        <ActionButton
-          as="a"
-          href={CONTACT.resume.href}
-          download={CONTACT.resume.fileName}
-          data-cursor="open"
-          className="shrink-0 self-start lg:self-center"
-        >
-          Download résumé
-          <DownloadIcon className="h-3.5 w-3.5" />
-        </ActionButton>
+        {CONTACT.resume && (
+          <ActionButton
+            as="a"
+            href={CONTACT.resume.href}
+            download={CONTACT.resume.fileName}
+            data-cursor="open"
+            className="shrink-0 self-start lg:self-center"
+          >
+            Download résumé
+            <DownloadIcon className="h-3.5 w-3.5" />
+          </ActionButton>
+        )}
       </DrawBox>
     </section>
   );

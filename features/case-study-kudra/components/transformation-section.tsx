@@ -2,6 +2,7 @@ import { SectionHeading } from "@/components/case-study/section-heading";
 import { PinnedNarrative, type NarrativeStage } from "@/components/case-study/pinned-narrative";
 import {
   COORDINATION_METHODS,
+  DEPLOYMENT_OUTCOME,
   LIFECYCLE_STATES,
   OUTCOME_METRICS,
   WORKFLOW_STEPS,
@@ -11,17 +12,17 @@ import {
  * The Kudra transformation, as one continuous scroll.
  *
  * Four stages, in the order the operation actually moved through them:
- * call-heavy coordination → structured workflows → a trip-centric system →
- * data-driven operations. Each stage is assembled from content already in
- * this case study, and nothing is added:
+ * manual planning and phone updates → digital trip planning → tracked,
+ * trip-centric vehicles → a live, multi-client operation. Each stage is
+ * assembled from content already in this case study, and nothing is added:
  *
- *   01  `COORDINATION_METHODS` — how the work was coordinated before
- *   02  `WORKFLOW_STEPS`       — the seven documented workflow stages
- *   03  `LIFECYCLE_STATES`     — the trip state machine that replaced them
- *   04  `OUTCOME_METRICS`      — the measured results, verbatim
+ *   01  `COORDINATION_METHODS` — how the work was planned and coordinated
+ *   02  `WORKFLOW_STEPS`       — the seven digital trip-planning steps
+ *   03  `LIFECYCLE_STATES`     — the trip state machine, fed by tracking
+ *   04  `DEPLOYMENT_OUTCOME` + `OUTCOME_METRICS` — the live deployment and
+ *       the two reported outcomes, verbatim
  *
- * The stage-four figures are the case study's own reported outcomes, quoted
- * as written. No metric here is derived, rounded or invented.
+ * No metric here is derived, rounded or invented.
  *
  * The screenshots are the real product screens already used in the Screen
  * Showcase section further down, each paired with the stage it evidences —
@@ -31,22 +32,22 @@ import {
 const STAGES: NarrativeStage[] = [
   {
     step: "01",
-    title: "Manual, call-heavy operations",
+    title: "Manual planning, phone updates",
     detail:
-      "Fleet coordination ran on conversation. Status lived with whoever last picked up the phone.",
+      "Trips were planned by hand, and a vehicle's status lived with whichever driver last phoned in.",
     items: COORDINATION_METHODS,
     image: {
       src: "/kudra/add-device.png",
-      alt: "Kudra — registering a vehicle and its GPS device",
+      alt: "Kudra — registering a vehicle and its GPS tracking device",
       width: 1918,
       height: 1026,
     },
   },
   {
     step: "02",
-    title: "Structured workflows",
+    title: "Digital trip planning",
     detail:
-      "Every operation became a defined step with a defined output, from trip creation through to reporting.",
+      "The manual process became seven defined digital steps, from planning a trip through to reporting on it.",
     items: WORKFLOW_STEPS.map((step) => step.title),
     image: {
       src: "/kudra/fleet-management.png",
@@ -57,9 +58,9 @@ const STAGES: NarrativeStage[] = [
   },
   {
     step: "03",
-    title: "A trip-centric system",
+    title: "Tracked, trip-centric vehicles",
     detail:
-      "The trip replaced the vehicle as the unit of work, and carried its own state from creation to reconciliation.",
+      "In-vehicle tracking devices fed a central dashboard, and every movement belonged to a trip with its own state.",
     items: LIFECYCLE_STATES.map((state) => state.state),
     image: {
       src: "/kudra/live-tracking.png",
@@ -70,10 +71,13 @@ const STAGES: NarrativeStage[] = [
   },
   {
     step: "04",
-    title: "Data-driven fleet operations",
+    title: "A live, multi-client operation",
     detail:
-      "With every movement tied to a structured trip record, the operation could finally be measured.",
-    items: OUTCOME_METRICS.slice(0, 4).map((m) => `${m.metric} · ${m.label}`),
+      "Kudra is in production with multiple clients, and fleet managers read vehicle status from the dashboard rather than waiting for a call.",
+    items: [
+      `${DEPLOYMENT_OUTCOME.metric} · ${DEPLOYMENT_OUTCOME.label}`,
+      ...OUTCOME_METRICS.map((m) => `${m.metric} · ${m.label}`),
+    ],
     image: {
       src: "/kudra/vehicle-reports.png",
       alt: "Kudra — per-vehicle analytics and utilisation reporting",
@@ -87,10 +91,10 @@ export function TransformationSection() {
   return (
     <section>
       <SectionHeading
-        label="The Transformation"
-        title="From phone calls to a"
-        accent="measurable operation"
-        sub="The same fleet, at four points in its move from conversation-driven coordination to a structured, trip-centric system."
+        label="The Digital Trip-Planning Solution"
+        title="From manual planning to a"
+        accent="live digital operation"
+        sub="The same operation at four points: manual planning and phone updates, digital trip planning, tracked vehicles, and a live multi-client product."
       />
       <PinnedNarrative stages={STAGES} label="How Kudra changed fleet operations" />
     </section>

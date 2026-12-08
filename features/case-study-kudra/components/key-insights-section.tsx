@@ -5,7 +5,12 @@ import { KEY_INSIGHTS } from "@/features/case-study-kudra/constants/data";
 export function KeyInsightsSection() {
   return (
     <section>
-      <SectionHeading label="Key Insights" title="What We" accent="Discovered" />
+      <SectionHeading
+        label="Workflow & Communication Challenges"
+        title="What discovery"
+        accent="found"
+        sub="Four findings from the field, each of which became a requirement or a product decision."
+      />
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {KEY_INSIGHTS.map((ins) => (
           <SurfaceCard key={ins.num}>

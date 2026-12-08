@@ -6,9 +6,9 @@ export function ProblemStatementSection() {
   return (
     <section>
       <SectionHeading
-        label="Problem Statement"
-        title="Fashion Discovery"
-        accent="Was Guesswork"
+        label="Customer Problem"
+        title="Fashion discovery"
+        accent="was guesswork"
         sub="Luxury customers deserve a stylist's judgment, not a filter panel — but building an AI stylist that's trustworthy, explainable, and commercially sustainable is a much harder problem."
       />
       <AccentCard className="mb-8">

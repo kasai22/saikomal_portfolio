@@ -4,7 +4,7 @@ import { DELIVERABLES } from "@/features/case-study-kudra/constants/data";
 export function DeliverablesSection() {
   return (
     <section>
-      <SectionHeading label="Deliverables" title="What Was" accent="Produced" />
+      <SectionHeading label="What I Delivered" title="The working" accent="documents" />
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
         {DELIVERABLES.map((del) => (
           <div

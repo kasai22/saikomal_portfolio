@@ -6,7 +6,7 @@ import { FINAL_REFLECTION_PARAGRAPHS, FINAL_REFLECTION_QUOTE, LEARNINGS } from "
 export function LearningsSection() {
   return (
     <section>
-      <SectionHeading label="Learnings" title="What This Project" accent="Taught Me" />
+      <SectionHeading label="Learnings" title="What this project" accent="taught me" />
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
         <SurfaceCard>
           <div className="space-y-5">
