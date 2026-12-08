@@ -13,8 +13,8 @@ import { ENGINEERING_PROJECTS } from "@/constants/projects";
  * integrated and AI-assisted, and links the live product and — where there
  * is one — the public repository.
  *
- * Two columns of smaller cards rather than the case studies' featured panel,
- * so the engineering work complements the UX work instead of competing with it.
+ * Two columns of cards — the same grid as the case studies above, so the two
+ * slides read as a pair.
  */
 export function EngineeringSection() {
   return (

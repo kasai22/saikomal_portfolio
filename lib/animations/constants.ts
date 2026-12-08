@@ -403,8 +403,8 @@ export const HERO_SYSTEM = {
  * travel down the document and become it.
  *
  * ── Why every number here is a multiple of the viewport ─────────────────
- * The destinations are real DOM: the image slot inside the featured Kudra
- * panel and the two card slots under it. Their document positions depend on
+ * The destinations are real DOM: the image slots in the Kudra and REX cards
+ * that share the grid's first row, and the ClappIt card under them. Their document positions depend on
  * the copy, the breakpoint and the font metrics, so nothing about the
  * choreography can be a fixed scroll depth. Instead each piece's landing is
  * derived from where its own destination actually is — it lands at the scroll
@@ -424,15 +424,15 @@ export const ASSEMBLY = {
    */
   landAt: 0.55,
   /**
-   * Extra delay per piece, in viewport heights. Kudra's destination is far
-   * enough up the section to stagger itself; the two cards below share a row,
-   * so the second of them is held back to stop the pair snapping home in
-   * lockstep — left card first, then right, in reading order.
+   * Extra delay per piece, in viewport heights. Kudra and REX share the first
+   * row, so REX is held back to stop the pair snapping home in lockstep —
+   * left card first, then right, in reading order. ClappIt's slot is a row
+   * lower and staggers itself.
    *
    * It is subtracted from `landAt`: a piece that lands with its destination
    * *higher* on screen is a piece that lands *later*.
    */
-  landNudge: [0, 0, 0.08],
+  landNudge: [0, 0.08, 0],
   /**
    * How far ahead of its landing each piece commits, in viewport heights.
    * Long: this is the whole back half of the hero's runway, and a piece that

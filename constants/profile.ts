@@ -143,7 +143,7 @@ export const EXPERIENCE: Employment[] = [
       "Own the Business Requirements Document for REX, an AI recommendation and product-design engine, and translate it into the conversational, guided-wizard and try-on product flows.",
       "Specified the AI product requirements in the BRD — agent orchestration, tiered LLM routing by customer tier, per-product-line scoring and hallucination guardrails — working with the CTO, the AI/ML lead and the GenAI/RAG lead.",
       "Defined how the product behaves when the AI is uncertain or fails: low-confidence, no-result, cold-start, loading, empty and recovery behaviour.",
-      "Shaped role-based workflows for Onliest HR Admin and reusable patterns across the Marketplace, HR Admin and Revenue products.",
+      "Shaped reusable patterns across the Marketplace and Revenue products.",
     ],
     focus: ["AI product requirements", "BRD ownership", "LLM routing & guardrails", "Human-AI interaction"],
   },

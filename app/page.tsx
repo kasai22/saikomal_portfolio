@@ -16,7 +16,7 @@ import { ContactSection } from "@/features/home/components/contact-section";
  * Work-first information architecture. The hero, then six numbered slides,
  * with the running order (and the chapter numbers) in `DECK`:
  *
- *   01  Product case studies — the five case studies, Kudra first
+ *   01  Product case studies — the four case studies, Kudra first
  *   02  Independent engineering projects — the four shipped builds
  *   03  My approach — Discover → Define → Design → Build → Validate
  *   04  Capabilities — product, AI, and the technical depth behind them

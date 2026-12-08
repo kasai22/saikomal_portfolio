@@ -1,7 +1,7 @@
 import { KUDRA_DEPLOYMENT, KUDRA_OUTCOMES } from "@/constants/profile";
 
 /**
- * Every project on the site — the five product case studies, and the
+ * Every project on the site — the four product case studies, and the
  * four independent engineering projects — with the metadata the home page,
  * the case-study heroes, the sitemap and the page metadata all read.
  *
@@ -21,7 +21,7 @@ export interface ProjectMetric {
 }
 
 export interface UxProject {
-  id: "rex" | "hr-admin" | "kudra" | "clappit" | "hsl";
+  id: "rex" | "kudra" | "clappit" | "hsl";
   /** The route of the case study. */
   href: string;
   /** The name of the product. */
@@ -102,30 +102,6 @@ export const UX_PROJECTS: UxProject[] = [
     readMins: 8,
     seoDescription:
       "AI product management case study: REX, an agentic recommendation engine (pre-launch) — BRD ownership, agent orchestration, tiered LLM routing, scoring, hallucination guardrails, and low-confidence, no-result and recovery behaviour.",
-  },
-  {
-    id: "hr-admin",
-    href: "/case-study/onliest-hr-admin",
-    name: "Onliest HR Admin",
-    subtitle: "Enterprise HRMS",
-    timeline: "2026",
-    context: "Onliest",
-    role: "Product Manager",
-    summary:
-      "Designed role-based Admin, Manager and Employee workflows for attendance, leave, onboarding and approvals — with exception handling, bulk actions, audit trails and accessible table and form patterns.",
-    focus: [
-      "Role-based interfaces",
-      "Exception handling",
-      "Bulk actions",
-      "Audit trails",
-      "Accessible tables & forms",
-    ],
-    image: null,
-    accent: "#3D5A80",
-    depth: "summary",
-    readMins: 3,
-    seoDescription:
-      "Enterprise UX project: Onliest HR Admin, an internal HRMS — role-based Admin, Manager and Employee workflows for attendance, leave, onboarding and approvals, with audit trails and accessible data entry.",
   },
   {
     id: "clappit",
@@ -220,7 +196,7 @@ export interface EngineeringChallenge {
 }
 
 export interface EngineeringProject {
-  id: "gitam-marketplace" | "reality-3d" | "hotelfirst" | "portfolio";
+  id: "gitam-marketplace" | "reality-3d" | "hotelfirst" | "easky";
   href: string;
   name: string;
   /** "Independent | …" — the résumé classification. */
@@ -488,80 +464,87 @@ export function canTransition(from: ListingStatus, to: ListingStatus): boolean {
     deployment: "Deployed on Vercel as a prerendered Next.js site.",
   },
   {
-    id: "portfolio",
-    href: "/engineering/portfolio",
-    name: "Personal Portfolio",
-    category: "Independent | Design & Development",
-    url: "https://chsaikomal.site",
-    urlDisplay: "chsaikomal.site",
-    repo: "https://github.com/kasai22/saikomal_portfolio",
+    id: "easky",
+    href: "/engineering/easky",
+    name: "eaSKy Technology Studio",
+    category: "Independent | Studio Website — Design & Development",
+    url: "https://easky.in",
+    urlDisplay: "easky.in",
+    repo: "https://github.com/kasai22/easky",
     description:
-      "Built and maintain a portfolio showcasing product case studies, design decisions and hands-on web development work.",
+      "Designed, built and deployed the website for eaSKy Technology Studio, a founder-led web design and development practice: service pages, a filterable portfolio with generated case studies, and a validated enquiry flow.",
     objective:
-      "One site that has to work as a design portfolio and as a front-end code sample at the same time — so the way it is built is part of what it shows.",
+      "The studio's front door: explain two services, web design and web development, plainly; show the work behind them with honest attribution; and turn a reader into an enquiry — without ever showing an invented contact detail, metric or client.",
     stack: [
-      "Next.js 16 (App Router)",
+      "Next.js 16 (App Router, Cache Components)",
       "React 19",
-      "TypeScript",
-      "Tailwind CSS",
+      "TypeScript (strict)",
+      "Tailwind CSS 4",
       "Motion",
-      "GSAP ScrollTrigger",
-      "Lenis",
+      "React Hook Form · Zod",
+      "Resend",
       "Vercel",
     ],
-    accent: "#8A5A0A",
+    accent: "#155EEF",
     image: {
-      src: "/engineering/portfolio.png",
-      alt: "This portfolio's home page",
+      src: "/engineering/easky.png",
+      alt: "eaSKy Technology Studio home page — turning business challenges into digital solutions",
       width: 1440,
       height: 900,
     },
     ownership: {
       designed: [
-        "The visual system — an editorial paper-and-ink palette, a display grotesque with a mono annotation layer, and one section rhythm used everywhere.",
-        "Long-form case studies with a contents rail, and five scroll-driven figures that explain the practice — how design, engineering and AI combine, how an interface is assembled, an AI product loop, how a problem gets ordered, and the method as one machine.",
+        "The brand system around a supplied logo: navy foundation, one brand blue reserved for interactive elements, and a slate text tone chosen to pass AA at small sizes.",
+        "Service pages built around interactive diagrams — a website anatomy, a development architecture and a stage-by-stage delivery explorer — drawn in SVG and HTML rather than shipped as images.",
+        "A filterable portfolio whose case-study sections each appear only when there is supported content for them.",
       ],
       implemented: [
-        "Feature-folder architecture: each case study owns its components and content; shared case-study primitives sit in one place.",
-        "Every fact — dates, metrics, contact details, projects — read from two typed content modules, so nothing is duplicated.",
-        "Motion that honours the reduced-motion preference everywhere: pinned, scroll-driven figures fall back to a static, fully written-out sequence on phones and under reduced motion — and GSAP is never downloaded there.",
-        "A contents rail that builds itself from the headings on the page, so a new section is indexed without being registered.",
+        "All copy in typed content modules under src/data and src/config, so a missing or wrong field fails the build.",
+        "Publishing controls on every project — published, permission status, verification and relationship — with attribution labels and a source required for every outcome.",
+        "Contact details read from environment variables: an unset email, phone or social link hides itself everywhere instead of rendering a placeholder.",
+        "Keyboard-operable tabs, accordion, menus and filters; a form error summary with linked fields; reduced-motion support; content visible without JavaScript.",
       ],
-      integrated: ["Static generation for every route, metadata, sitemap and schema.org JSON-LD, deployed on Vercel."],
-      aiAssisted: [
-        "Claude is used as a coding partner — for audits, refactors and first drafts — with every change reviewed, built and checked in the browser before it ships.",
+      integrated: [
+        "A contact API route with a same-origin check, rate limiting, a body-size cap, one Zod schema shared with the browser, and honeypot and fill-time spam checks.",
+        "Email delivery through a provider interface, with Resend implemented.",
+        "Per-page metadata, schema.org structured data, a generated sitemap, robots.txt, web manifest and Open Graph image; security headers set in the Next.js config.",
       ],
     },
     challenges: [
       {
-        problem:
-          "The same employment dates and metrics appeared in a timeline, cards, metadata and case studies, and drifted out of sync.",
+        problem: "A contact form that reports success when the enquiry never arrived loses the lead silently.",
         approach:
-          "Moved every fact into one typed source with structured dates and a single formatter; the pages derive their copy from it.",
+          "The visitor reaches the thank-you page only after the server confirms delivery. Without a configured provider, production answers \"temporarily unavailable\" rather than showing a false success.",
       },
       {
         problem:
-          "The hero headline is the page's largest paint, and a fade-in entrance kept it from counting as painted until hydration finished.",
+          "With Cache Components, a case study for an unknown or unpublished slug streamed the not-found page with a 200 status.",
         approach:
-          "The headline reveal is a mask, not a fade: the text is fully opaque from the first frame and rises from behind its own clip box, so the entrance costs nothing in Largest Contentful Paint.",
+          "A proxy checks the slug against the published projects before rendering starts and rewrites to the not-found page with a real 404.",
       },
       {
-        problem:
-          "The hero's project tiles had to travel into the real case-study cards below without a second copy of either ever being on screen.",
+        problem: "A studio portfolio is tempted to present team work, concepts or unverified numbers as its own results.",
         approach:
-          "A sibling layer measures both ends each frame and flies one tile at a time, hiding only the element it is standing in for — and below tablet width, or under reduced motion, nothing flies at all.",
+          "Every project carries a relationship type and attribution label, every outcome needs a stated source, and \"do-not-publish\" hides a project everywhere, previews included.",
       },
     ],
-    deployment: "Deployed on Vercel; every route statically generated.",
+    validation: ["ESLint, strict type-checking and a production build run before every deploy."],
+    deployment: "Deployed on Vercel; pages statically prerendered.",
     excerpt: {
-      path: "constants/profile.ts",
-      caption: "Dates are stored structured and formatted in one place, so no page carries its own copy.",
-      code: `/** "November 2024 – May 2026", "May 2026 – Present". */
-export function formatPeriod(role: Pick<Employment, "start" | "end">, short = false): string {
-  const end = role.end ? formatYearMonth(role.end, short) : "Present";
-  return \`\${formatYearMonth(role.start, short)} – \${end}\`;
+      path: "src/app/api/contact/route.ts",
+      caption:
+        "Spam is answered as if accepted, so automated senders learn nothing — and nothing is delivered.",
+      code: `// Spam heuristics: honeypot filled or the form was completed implausibly fast.
+// Respond as if accepted so automated senders learn nothing, but deliver nothing.
+const tooFast = typeof enquiry.startedAt === "number" && Date.now() - enquiry.startedAt < MIN_FILL_MS;
+if (enquiry.companyWebsite || tooFast) {
+  console.warn("[enquiry] Dropped as probable spam", { honeypot: Boolean(enquiry.companyWebsite), tooFast });
+  return json(200, { ok: true });
 }`,
     },
+    limits: [
+      "The enquiry rate limiter keeps its state in memory per server instance, so on Vercel it is best-effort rather than global.",
+    ],
   },
 ];
 

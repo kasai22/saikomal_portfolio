@@ -104,7 +104,7 @@ export const DECK = {
 
 /** Slide-level supporting lines — one sentence each, no more. */
 export const SLIDE_INTRO = {
-  work: "A live B2B fleet platform I owned as Product Owner, the AI recommendation engine whose requirements I own — then enterprise HR, cloud infrastructure and public-sector work.",
+  work: "A live B2B fleet platform I owned as Product Owner, the AI recommendation engine whose requirements I own — then cloud infrastructure and public-sector work.",
   engineering:
     "Products I design, build, and ship — taken from product requirements to a deployed web application.",
   approach:

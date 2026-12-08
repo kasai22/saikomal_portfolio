@@ -7,7 +7,6 @@ import { TiltCard, GlassHighlight } from "@/components/ui/tilt-card";
 import { ParallaxImage } from "@/components/ui/parallax-image";
 import { SharedProjectLink } from "@/components/animations/SharedProjectLink";
 import { MetricRow } from "@/features/home/components/metric-row";
-import { RoleWorkflowFigure } from "@/components/case-study/role-workflow-figure";
 import { CARD, CARD_STAGE } from "@/lib/animations/constants";
 import { ENTER, ENTER_SLOW, delayed } from "@/lib/animations/transitions";
 import { fadeMove, imageUnveil } from "@/lib/animations/variants";
@@ -27,10 +26,9 @@ interface CaseStudyCardProps {
 }
 
 /**
- * Compact secondary/tertiary card — used for every case study other than the
- * featured one, so "Selected Work" reads at a mix of visual scales instead of
- * a repeated grid of identical cards. The outcome figures sit on the card
- * itself; the description is one line.
+ * Case-study card — one per project, four to a two-column grid, sized like
+ * the engineering cards so the two slides read as a pair. The outcome figures
+ * sit on the card itself.
  *
  * ── Entrance ────────────────────────────────────────────────────────────
  * The card arrives first, then assembles its own contents in reading order:
@@ -68,7 +66,7 @@ export function CaseStudyCard({ project, slot }: CaseStudyCardProps) {
           level={2}
           className="relative flex h-full flex-col overflow-hidden transition-colors duration-fast hover:[border-color:var(--accent)]"
         >
-          <div data-work-slot={slot} className="relative h-40 shrink-0 overflow-hidden">
+          <div data-work-slot={slot} className="relative h-44 shrink-0 overflow-hidden sm:h-52">
             <motion.div
               data-shared="image"
               variants={imageUnveil}
@@ -90,10 +88,12 @@ export function CaseStudyCard({ project, slot }: CaseStudyCardProps) {
                   />
                 </>
               ) : (
-                // No product screens are published for this project yet, so
-                // the slot carries a drawing of its documented scope instead
-                // of an empty frame or a stand-in picture.
-                <RoleWorkflowFigure compact className="absolute inset-0" />
+                // No product screen on record: a quiet accent field rather
+                // than a stand-in picture.
+                <div
+                  className="absolute inset-0 [background:color-mix(in_srgb,var(--accent)_12%,transparent)]"
+                  aria-hidden="true"
+                />
               )}
             </motion.div>
           </div>
